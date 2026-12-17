@@ -21,6 +21,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Typecheck & tests
+        run: npm run typecheck && npm test
+
       - name: Build Chrome
         run: npm run build
 
