@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useSelection } from '@/contexts/SelectionContext';
 import { useStore } from '@/store/store';
 import { useDialogs } from '@/dialogs/DialogHost';
+import { t } from '@/lib/i18n';
 
 export function SelectionBar() {
   const dialogs = useDialogs();
@@ -22,9 +23,9 @@ export function SelectionBar() {
   const onDelete = async () => {
     if (!count) return;
     const ok = await dialogs.confirm({
-      title: 'Удалить выделенные',
-      message: `Переместить ${count} закладок в корзину?`,
-      confirmLabel: 'Delete',
+      title: t('deleteSelectedTitle'),
+      message: t('deleteSelectedConfirm', count),
+      confirmLabel: t('delete'),
       danger: true
     });
     if (!ok) return;
@@ -35,19 +36,19 @@ export function SelectionBar() {
   return (
     <div className="selection-bar">
       <span className="sb-hint">
-        Клик по закладке = выделить · Drag для переноса
+        {t('selectionHint')}
       </span>
       <span className="sb-count">
-        <b>{count}</b> выделено
+        <b>{count}</b> {t('selectedSuffix')}
       </span>
       <button className="btn-danger-solid" disabled={!count} onClick={() => void onDelete()}>
-        Delete
+        {t('delete')}
       </button>
       <button className="btn-ghost" onClick={exit}>
-        Cancel
+        {t('cancel')}
       </button>
       <button className="btn-primary" onClick={exit}>
-        Done
+        {t('done')}
       </button>
     </div>
   );

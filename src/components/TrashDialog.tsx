@@ -5,21 +5,12 @@ import { useDialogs } from '@/dialogs/DialogHost';
 import { faviconFor } from '@/lib/favicon';
 import type { TrashEntry } from '@/store/types';
 import { FolderIcon, RestoreIcon, TrashIcon } from './icons';
+import { t, timeAgo } from '@/lib/i18n';
 
 interface Props {
   onClose: () => void;
 }
 
-function timeAgo(ts: number): string {
-  const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-  if (sec < 60) return 'только что';
-  const min = Math.floor(sec / 60);
-  if (min < 60) return `${min} мин назад`;
-  const h = Math.floor(min / 60);
-  if (h < 24) return `${h} ч назад`;
-  const d = Math.floor(h / 24);
-  return `${d} дн назад`;
-}
 
 export function TrashDialog({ onClose }: Props) {
   const dialogs = useDialogs();
@@ -43,12 +34,12 @@ export function TrashDialog({ onClose }: Props) {
 
   const onPurge = async (e: TrashEntry) => {
     const ok = await dialogs.confirm({
-      title: 'Удалить навсегда',
+      title: t('deleteForever'),
       message:
         e.kind === 'board'
-          ? `Удалить доску "${e.data.name}" навсегда?`
-          : `Удалить закладку "${e.data.title || e.data.url}" навсегда?`,
-      confirmLabel: 'Delete',
+          ? t('deleteBoardForeverConfirm', e.data.name)
+          : t('deleteLinkForeverConfirm', e.data.title || e.data.url),
+      confirmLabel: t('delete'),
       danger: true
     });
     if (ok) purge(e.id);
@@ -56,9 +47,9 @@ export function TrashDialog({ onClose }: Props) {
 
   const onEmpty = async () => {
     const ok = await dialogs.confirm({
-      title: 'Очистить корзину',
-      message: `Удалить навсегда ${trash.length} элементов?`,
-      confirmLabel: 'Empty',
+      title: t('emptyTrash'),
+      message: t('emptyTrashConfirm', trash.length),
+      confirmLabel: t('emptyAction'),
       danger: true
     });
     if (ok) emptyTrash();
@@ -73,10 +64,10 @@ export function TrashDialog({ onClose }: Props) {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <TrashIcon /> Корзина
+            <TrashIcon /> {t('trash')}
           </h2>
           <span style={{ color: 'var(--fg-mute)', fontSize: 12 }}>
-            Элементы удаляются навсегда через 30 дней
+            {t('trashRetention')}
           </span>
         </div>
 
@@ -93,7 +84,7 @@ export function TrashDialog({ onClose }: Props) {
             }}
           >
             <TrashIcon width={42} height={42} style={{ opacity: 0.35 }} />
-            <div>Корзина пуста</div>
+            <div>{t('trashEmpty')}</div>
           </div>
         ) : (
           <ul
@@ -142,20 +133,20 @@ export function TrashDialog({ onClose }: Props) {
                   </div>
                   <div style={{ fontSize: 11, color: 'var(--fg-mute)' }}>
                     {e.kind === 'bookmark'
-                      ? `закладка из "${e.boardName}" • ${timeAgo(e.deletedAt)}`
-                      : `доска (${e.data.bookmarks.length} закл.) • ${timeAgo(e.deletedAt)}`}
+                      ? `${t('trashLinkFrom', e.boardName)} • ${timeAgo(e.deletedAt)}`
+                      : `${t('trashBoardInfo', e.data.bookmarks.length)} • ${timeAgo(e.deletedAt)}`}
                   </div>
                 </div>
                 <button
                   className="board-act"
-                  title="Восстановить"
+                  title={t('restore')}
                   onClick={() => restore(e.id)}
                 >
                   <RestoreIcon />
                 </button>
                 <button
                   className="board-act"
-                  title="Удалить навсегда"
+                  title={t('deleteForever')}
                   style={{ color: 'var(--danger)' }}
                   onClick={() => void onPurge(e)}
                 >
@@ -169,13 +160,13 @@ export function TrashDialog({ onClose }: Props) {
         <div className="modal-actions" style={{ justifyContent: 'space-between' }}>
           {trash.length > 0 ? (
             <button className="btn-danger-solid" onClick={() => void onEmpty()}>
-              Empty Trash
+              {t('emptyTrash')}
             </button>
           ) : (
             <span />
           )}
           <button className="btn-ghost" onClick={onClose}>
-            Close
+            {t('close')}
           </button>
         </div>
       </div>

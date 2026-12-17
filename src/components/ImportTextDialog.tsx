@@ -7,6 +7,7 @@ import { ensureHostAccess } from '@/lib/hostAccess';
 import { parallelMap } from '@/lib/parallelMap';
 import { useStore } from '@/store/store';
 import { Toggle } from './Toggle';
+import { t, uiLocale } from '@/lib/i18n';
 
 interface Props {
   onClose: () => void;
@@ -69,7 +70,7 @@ export function ImportTextDialog({ onClose }: Props) {
       );
     }
 
-    const name = `Imported ${new Date().toLocaleDateString('ru-RU')}`;
+    const name = t('importedBoardName', new Date().toLocaleDateString(uiLocale()));
     importBoards([
       {
         name,
@@ -92,18 +93,16 @@ export function ImportTextDialog({ onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         style={{ width: 'min(600px, 92vw)' }}
       >
-        <h2>Импорт ссылок из текста/файла</h2>
+        <h2>{t('importLinksFromText')}</h2>
         <p className="d-msg" style={{ marginTop: -6 }}>
-          Поддерживается HTML-экспорт закладок (Chrome / Firefox / Safari) — названия
-          закладок берутся напрямую из файла. Можно также вставить любой текст с URL'ами —
-          они извлекаются автоматически.
+          {t('importTextHint')}
         </p>
 
         <label>
-          <span>Текст или HTML-экспорт</span>
+          <span>{t('importTextLabel')}</span>
           <textarea
             rows={8}
-            placeholder="https://example.com&#10;Какой-то текст https://github.com&#10;…или вставь содержимое bookmarks.html"
+            placeholder={t('importTextPlaceholder')}
             value={text}
             onChange={(e) => setText(e.target.value)}
             style={{ fontFamily: 'monospace', fontSize: 13 }}
@@ -126,15 +125,14 @@ export function ImportTextDialog({ onClose }: Props) {
         >
           <div className="setting-row-text">
             <div className="setting-row-title" style={{ fontSize: 13.5 }}>
-              Дозагружать названия для URL без title
+              {t('importFetchTitle')}
             </div>
             <div className="setting-row-desc">
-              Если ссылка без названия (плейн-текст или пустой anchor) — попробовать
-              получить тег title страницы сетевым запросом. Может быть медленно для большого числа ссылок.
+              {t('importFetchDesc')}
             </div>
           </div>
           <div className="setting-row-control">
-            <Toggle checked={fetchMissing} onChange={setFetchMissing} label="Fetch titles" />
+            <Toggle checked={fetchMissing} onChange={setFetchMissing} label={t('importFetchToggle')} />
           </div>
         </div>
 
@@ -153,7 +151,7 @@ export function ImportTextDialog({ onClose }: Props) {
           >
             <div className="spinner" />
             <div style={{ flex: 1 }}>
-              Загрузка названий: <b>{progress.done}</b> / {progress.total}
+              {t('importProgressLabel')} <b>{progress.done}</b> / {progress.total}
               <div
                 style={{
                   marginTop: 6,
@@ -176,28 +174,28 @@ export function ImportTextDialog({ onClose }: Props) {
           </div>
         ) : (
           <div style={{ display: 'flex', gap: 16, fontSize: 13, color: 'var(--fg-mute)' }}>
-            <span>Найдено: <b style={{ color: 'var(--fg)' }}>{parsed.length}</b></span>
-            <span>с названием: <b style={{ color: 'var(--fg)' }}>{withTitle}</b></span>
+            <span>{t('importFound')} <b style={{ color: 'var(--fg)' }}>{parsed.length}</b></span>
+            <span>{t('importWithTitle')} <b style={{ color: 'var(--fg)' }}>{withTitle}</b></span>
             {needFetch > 0 && (
-              <span>без названия: <b style={{ color: 'var(--fg)' }}>{needFetch}</b></span>
+              <span>{t('importWithoutTitle')} <b style={{ color: 'var(--fg)' }}>{needFetch}</b></span>
             )}
           </div>
         )}
 
         <div className="modal-actions" style={{ justifyContent: 'space-between' }}>
           <button className="btn-ghost" onClick={onPickFile} disabled={!!progress}>
-            Загрузить файл
+            {t('importLoadFile')}
           </button>
           <div style={{ display: 'flex', gap: 8 }}>
             <button className="btn-ghost" onClick={onClose} disabled={!!progress}>
-              Cancel
+              {t('cancel')}
             </button>
             <button
               className="btn-primary"
               disabled={!parsed.length || !!progress}
               onClick={() => void onImport()}
             >
-              Импортировать
+              {t('importAction')}
             </button>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { useStore } from '@/store/store';
 import { useDialogs } from '@/dialogs/DialogHost';
 import { HOTKEY_META, type HotkeyAction } from '@/store/types';
 import { HotkeyBinder } from './HotkeyBinder';
+import { t } from '@/lib/i18n';
 
 const ACTION_ORDER: HotkeyAction[] = [
   'search',
@@ -25,7 +26,7 @@ export function HotkeysTab() {
   const takenBy = useCallback(
     (combo: string): string | null => {
       for (const [action, binding] of Object.entries(hotkeys)) {
-        if (binding === combo) return HOTKEY_META[action as HotkeyAction].title;
+        if (binding === combo) return t(HOTKEY_META[action as HotkeyAction].title);
       }
       return null;
     },
@@ -46,25 +47,25 @@ export function HotkeysTab() {
 
   const onReset = async () => {
     const ok = await dialogs.confirm({
-      title: 'Сбросить хоткеи',
-      message: 'Все привязки вернутся к значениям по умолчанию.',
-      confirmLabel: 'Reset'
+      title: t('resetHotkeysTitle'),
+      message: t('resetHotkeysMsg'),
+      confirmLabel: t('reset')
     });
     if (ok) resetHotkeys();
   };
 
   return (
     <>
-      <h1 className="settings-h1">Hotkeys</h1>
+      <h1 className="settings-h1">{t('hotkeysTitle')}</h1>
 
       <p
         className="d-msg"
         style={{ marginTop: 12, marginBottom: 12, fontSize: 13 }}
       >
-        Назначь свои сочетания клавиш. Нажми на кнопку справа от действия и набери комбинацию.
+        {t('hotkeysIntro')}
         <br />
-        <b>Esc</b> — отменить запись, <b>Backspace</b> — очистить. Хоткеи не срабатывают пока фокус
-        в поле ввода. Некоторые сочетания может перехватывать Chrome — если не работает, выбери другое.
+        <b>Esc</b> — {t('hotkeysEscHint')}, <b>Backspace</b> — {t('hotkeysBackspaceHint')}.{' '}
+        {t('hotkeysNote')}
       </p>
 
       <div className="settings-section">
@@ -74,8 +75,8 @@ export function HotkeysTab() {
             return (
               <div className="setting-row" key={action}>
                 <div className="setting-row-text">
-                  <div className="setting-row-title">{meta.title}</div>
-                  <div className="setting-row-desc">{meta.desc}</div>
+                  <div className="setting-row-title">{t(meta.title)}</div>
+                  <div className="setting-row-desc">{t(meta.desc)}</div>
                 </div>
                 <div className="setting-row-control">
                   <HotkeyBinder
@@ -92,7 +93,7 @@ export function HotkeysTab() {
 
       <div style={{ marginTop: 18, display: 'flex', justifyContent: 'flex-end' }}>
         <button className="btn-ghost" onClick={() => void onReset()}>
-          Reset to defaults
+          {t('resetToDefaults')}
         </button>
       </div>
     </>

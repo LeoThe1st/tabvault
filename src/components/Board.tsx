@@ -18,6 +18,7 @@ import {
   ShareIcon,
   TrashIcon
 } from './icons';
+import { t } from '@/lib/i18n';
 
 interface Props {
   board: B;
@@ -107,8 +108,8 @@ export function BoardView({
   const onMenuEdit = async () => {
     setMenuAnchor(null);
     const name = await dialogs.prompt({
-      title: 'Edit Board',
-      label: 'Board Name',
+      title: t('editBoard'),
+      label: t('boardNameLabel'),
       required: true,
       value: board.name
     });
@@ -132,20 +133,20 @@ export function BoardView({
     try {
       await navigator.clipboard.writeText(data);
       await dialogs.alert({
-        title: 'Share Board',
-        message: 'JSON доски скопирован в буфер обмена.'
+        title: t('shareBoard'),
+        message: t('boardJsonCopied')
       });
     } catch {
-      await dialogs.alert({ title: 'Share Board', message: data });
+      await dialogs.alert({ title: t('shareBoard'), message: data });
     }
   };
 
   const onMenuDelete = async () => {
     setMenuAnchor(null);
     const ok = await dialogs.confirm({
-      title: 'Delete Board',
-      message: `Удалить доску "${board.name}" со всеми закладками?`,
-      confirmLabel: 'Delete',
+      title: t('deleteBoard'),
+      message: t('deleteBoardConfirm', board.name),
+      confirmLabel: t('delete'),
       danger: true
     });
     if (ok) deleteBoard(board.id);
@@ -170,8 +171,8 @@ export function BoardView({
         <div className="board-actions" onPointerDown={(e) => e.stopPropagation()}>
           <button
             className="board-act"
-            title="Добавить ссылку"
-            aria-label="add link"
+            title={t('addLink')}
+            aria-label={t('addLink')}
             onClick={() => setFormOpen((v) => !v)}
           >
             <LinkIcon />
@@ -179,8 +180,8 @@ export function BoardView({
           <button
             ref={menuBtnRef}
             className="board-act"
-            title="Меню"
-            aria-label="menu"
+            title={t('menu')}
+            aria-label={t('menu')}
             onClick={(e) => setMenuAnchor(menuAnchor ? null : e.currentTarget)}
           >
             <DotsIcon />
@@ -207,20 +208,20 @@ export function BoardView({
       {menuAnchor && (
         <Popover anchor={menuAnchor} onClose={() => setMenuAnchor(null)}>
           <button onClick={onMenuOpenAll}>
-            <ExternalIcon /> Open All Links
+            <ExternalIcon /> {t('openAllLinks')}
           </button>
           <button onClick={() => void onMenuFetchAll()}>
-            <RefreshIcon /> Fetch All Titles
+            <RefreshIcon /> {t('fetchAllTitles')}
           </button>
           <button onClick={() => void onMenuEdit()}>
-            <EditIcon /> Edit Board
+            <EditIcon /> {t('editBoard')}
           </button>
           <button onClick={() => void onMenuShare()}>
-            <ShareIcon /> Share Board
+            <ShareIcon /> {t('shareBoard')}
           </button>
           <div className="sep" />
           <button className="danger" onClick={() => void onMenuDelete()}>
-            <TrashIcon /> Delete Board
+            <TrashIcon /> {t('deleteBoard')}
           </button>
         </Popover>
       )}

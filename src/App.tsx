@@ -12,6 +12,7 @@ import { FabColumn } from '@/components/FabColumn';
 import { SelectionBar } from '@/components/SelectionBar';
 import { TrashDialog } from '@/components/TrashDialog';
 import { Wallpaper } from '@/components/Wallpaper';
+import { t } from '@/lib/i18n';
 
 export function App() {
   return (
@@ -111,8 +112,8 @@ function Root() {
     newBoard: async () => {
       if (!activeWs) return;
       const name = await dialogs.prompt({
-        title: 'New Board',
-        label: 'Board Name',
+        title: t('newBoardTitle'),
+        label: t('boardNameLabel'),
         required: true
       });
       if (!name) return;

@@ -1,3 +1,4 @@
+import type { MessageKey } from '@/lib/i18n';
 export interface Bookmark {
   id: string;
   url: string;
@@ -59,16 +60,17 @@ export const DEFAULT_HOTKEYS: Hotkeys = {
   prevWs: 'Alt+['
 };
 
-export const HOTKEY_META: Record<HotkeyAction, { title: string; desc: string }> = {
-  search: { title: 'Поиск', desc: 'Открыть/закрыть панель поиска' },
-  settings: { title: 'Настройки', desc: 'Открыть это окно' },
-  trash: { title: 'Корзина', desc: 'Открыть диалог удалённого' },
-  togglePrivacy: { title: 'Privacy blur', desc: 'Включить/выключить размытие досок' },
-  toggleIncognito: { title: 'Open in Incognito', desc: 'Переключить режим открытия в инкогнито' },
-  toggleSelection: { title: 'Selection mode', desc: 'Войти/выйти из multi-select' },
-  newBoard: { title: 'New board', desc: 'Создать доску в активной странице' },
-  nextWs: { title: 'Next page', desc: 'Следующий workspace' },
-  prevWs: { title: 'Previous page', desc: 'Предыдущий workspace' }
+/** Ключи локализации для названия и описания каждого действия. */
+export const HOTKEY_META: Record<HotkeyAction, { title: MessageKey; desc: MessageKey }> = {
+  search: { title: 'hkSearchTitle', desc: 'hkSearchDesc' },
+  settings: { title: 'hkSettingsTitle', desc: 'hkSettingsDesc' },
+  trash: { title: 'hkTrashTitle', desc: 'hkTrashDesc' },
+  togglePrivacy: { title: 'hkPrivacyTitle', desc: 'hkPrivacyDesc' },
+  toggleIncognito: { title: 'hkIncognitoTitle', desc: 'hkIncognitoDesc' },
+  toggleSelection: { title: 'hkSelectionTitle', desc: 'hkSelectionDesc' },
+  newBoard: { title: 'hkNewBoardTitle', desc: 'hkNewBoardDesc' },
+  nextWs: { title: 'hkNextWsTitle', desc: 'hkNextWsDesc' },
+  prevWs: { title: 'hkPrevWsTitle', desc: 'hkPrevWsDesc' }
 };
 
 export interface TrashedBookmark {

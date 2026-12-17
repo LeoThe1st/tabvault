@@ -4,6 +4,7 @@ import { useDialogs } from '@/dialogs/DialogHost';
 import type { Workspace } from '@/store/types';
 import { Popover } from './Popover';
 import { ChevronIcon, EditIcon, ShareIcon, TrashIcon } from './icons';
+import { t } from '@/lib/i18n';
 
 export function Topbar() {
   const dialogs = useDialogs();
@@ -14,8 +15,8 @@ export function Topbar() {
 
   const onAdd = async () => {
     const name = await dialogs.prompt({
-      title: 'New Page',
-      label: 'Page Name',
+      title: t('newPageTitle'),
+      label: t('pageNameLabel'),
       required: true
     });
     if (name) addWorkspace(name);
@@ -33,7 +34,7 @@ export function Topbar() {
           />
         ))}
       </nav>
-      <button className="ws-add" title="Новое рабочее пространство" onClick={onAdd}>
+      <button className="ws-add" title={t('newPageTitle')} onClick={onAdd}>
         +
       </button>
     </header>
@@ -58,8 +59,8 @@ function WsTab({ ws, active, onActivate }: WsTabProps) {
   const onRename = async () => {
     setMenuAnchor(null);
     const name = await dialogs.prompt({
-      title: 'Rename Page',
-      label: 'Page Name',
+      title: t('renamePageTitle'),
+      label: t('pageNameLabel'),
       required: true,
       value: ws.name
     });
@@ -76,11 +77,11 @@ function WsTab({ ws, active, onActivate }: WsTabProps) {
     try {
       await navigator.clipboard.writeText(data);
       await dialogs.alert({
-        title: 'Share Page',
-        message: 'JSON страницы скопирован в буфер обмена.'
+        title: t('sharePage'),
+        message: t('pageJsonCopied')
       });
     } catch {
-      await dialogs.alert({ title: 'Share Page', message: data });
+      await dialogs.alert({ title: t('sharePage'), message: data });
     }
   };
 
@@ -88,9 +89,9 @@ function WsTab({ ws, active, onActivate }: WsTabProps) {
     setMenuAnchor(null);
     if (!canDelete) return;
     const ok = await dialogs.confirm({
-      title: 'Delete Page',
-      message: `Удалить страницу "${ws.name}" со всеми досками?`,
-      confirmLabel: 'Delete',
+      title: t('deletePageTitle'),
+      message: t('deletePageConfirm', ws.name),
+      confirmLabel: t('delete'),
       danger: true
     });
     if (ok) deleteWorkspace(ws.id);
@@ -110,7 +111,7 @@ function WsTab({ ws, active, onActivate }: WsTabProps) {
         className="ws-chev"
         role="button"
         tabIndex={0}
-        title="Меню страницы"
+        title={t('pageMenu')}
         onClick={(e) => {
           e.stopPropagation();
           setMenuAnchor(menuAnchor ? null : (e.currentTarget as HTMLElement));
@@ -125,10 +126,10 @@ function WsTab({ ws, active, onActivate }: WsTabProps) {
           onClose={() => setMenuAnchor(null)}
         >
           <button onClick={() => void onRename()}>
-            <EditIcon /> Rename
+            <EditIcon /> {t('rename')}
           </button>
           <button onClick={() => void onShare()}>
-            <ShareIcon /> Share Page
+            <ShareIcon /> {t('sharePage')}
           </button>
           <div className="sep" />
           <button
@@ -136,7 +137,7 @@ function WsTab({ ws, active, onActivate }: WsTabProps) {
             disabled={!canDelete}
             onClick={() => void onDelete()}
           >
-            <TrashIcon /> Delete
+            <TrashIcon /> {t('delete')}
           </button>
         </Popover>
       )}

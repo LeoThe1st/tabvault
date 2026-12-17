@@ -20,6 +20,7 @@ import {
   SelectIcon,
   TrashIcon
 } from './icons';
+import { t } from '@/lib/i18n';
 
 interface Props {
   onSearchToggle: () => void;
@@ -46,20 +47,20 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
     setImportAnchor(null);
     if (!isExtension || !browser.bookmarks) {
       await dialogs.alert({
-        title: 'Импорт',
-        message: 'Доступно только в установленном расширении.'
+        title: t('import'),
+        message: t('importOnlyInExtension')
       });
       return;
     }
     const folders = await importChromeBookmarks();
     if (!folders.length) {
-      await dialogs.alert({ title: 'Импорт', message: 'Закладки не найдены.' });
+      await dialogs.alert({ title: t('import'), message: t('importNoBookmarks') });
       return;
     }
     importBoards(folders);
     await dialogs.alert({
-      title: 'Импорт',
-      message: `Импортировано: ${folders.length} досок`
+      title: t('import'),
+      message: t('importedBoards', folders.length)
     });
   };
 
@@ -101,14 +102,14 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
   }> = [
     {
       key: 'import',
-      title: 'Импорт',
+      title: t('import'),
       icon: <DownloadIcon />,
       onClick: (e) => setImportAnchor(importAnchor ? null : e.currentTarget),
       active: !!importAnchor
     },
     {
       key: 'incognito',
-      title: openInIncognito ? 'Incognito: открывать в инкогнито' : 'Incognito: открывать обычно',
+      title: openInIncognito ? t('incognitoOn') : t('incognitoOff'),
       icon: <IncognitoIcon />,
       onClick: () => setOpenInIncognito(!openInIncognito),
       active: openInIncognito,
@@ -116,7 +117,7 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
     },
     {
       key: 'select',
-      title: selection.active ? 'Выйти из режима выделения' : 'Режим выделения',
+      title: selection.active ? t('selectionExit') : t('selectionEnter'),
       icon: <SelectIcon />,
       onClick: () => {
         if (selection.active) selection.exit();
@@ -129,14 +130,14 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
     },
     {
       key: 'trash',
-      title: trashCount > 0 ? `Корзина (${trashCount})` : 'Корзина',
+      title: trashCount > 0 ? t('trashWithCount', trashCount) : t('trash'),
       icon: <TrashIcon />,
       onClick: onTrashToggle,
       active: trashOpen
     },
     {
       key: 'privacy',
-      title: privacy ? 'Privacy: вкл' : 'Privacy: выкл',
+      title: privacy ? t('privacyOn') : t('privacyOff'),
       icon: privacy ? <EyeOffIcon /> : <EyeIcon />,
       onClick: () => setPrivacy(!privacy),
       active: privacy
@@ -147,7 +148,7 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
   return (
     <div ref={rootRef} className="fab fab-tr">
       {/* Search всегда виден, при раскрытии поднимается выше за счёт expand-контейнера снизу от него */}
-      <button className="fab-btn" title="Поиск" onClick={onSearchToggle}>
+      <button className="fab-btn" title={t('search')} onClick={onSearchToggle}>
         <SearchIcon />
       </button>
 
@@ -176,7 +177,7 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
       {/* Toggle: ☰ → × */}
       <button
         className="fab-btn fab-toggle"
-        title={open ? 'Свернуть' : 'Меню'}
+        title={open ? t('collapse') : t('menu')}
         onClick={handleToggle}
       >
         <span className={'fab-toggle-icon' + (open ? ' x' : '')}>
@@ -187,7 +188,7 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
       {/* Settings всегда виден */}
       <button
         className="fab-btn"
-        title="Настройки"
+        title={t('settings')}
         onClick={onSettingsToggle}
       >
         <GearIcon />
@@ -196,10 +197,10 @@ export function FabColumn({ onSearchToggle, onSettingsToggle, trashOpen, onTrash
       {importAnchor && (
         <Popover anchor={importAnchor} placement="left-of" onClose={() => setImportAnchor(null)}>
           <button onClick={() => void onImportBrowser()}>
-            <BrowserIcon /> Import Browser Bookmarks
+            <BrowserIcon /> {t('importBrowserBookmarks')}
           </button>
           <button onClick={onImportText}>
-            <FileTextIcon /> Import Links from Text/File
+            <FileTextIcon /> {t('importLinksFromText')}
           </button>
         </Popover>
       )}

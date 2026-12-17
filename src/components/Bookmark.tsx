@@ -8,6 +8,7 @@ import { useDialogs } from '@/dialogs/DialogHost';
 import { useSelection } from '@/contexts/SelectionContext';
 import { Popover } from './Popover';
 import { DotsIcon, EditIcon, TrashIcon } from './icons';
+import { t } from '@/lib/i18n';
 
 interface Props {
   bm: Bm;
@@ -61,10 +62,8 @@ export function BookmarkItem({ bm, board, dropMark }: Props) {
     const r = await openUrl(bm.url, { incognito: openInIncognito });
     if (!r.ok && r.reason === 'no-permission') {
       await dialogs.alert({
-        title: 'Incognito недоступен',
-        message:
-          'Чтобы открывать ссылки в инкогнито, разреши расширению работать в incognito:\n' +
-          'chrome://extensions → TabVault → Details → "Allow in Incognito".'
+        title: t('incognitoUnavailableTitle'),
+        message: t('incognitoUnavailableMsg')
       });
     }
   };
@@ -82,9 +81,9 @@ export function BookmarkItem({ bm, board, dropMark }: Props) {
   const onDelete = async () => {
     setMenuAnchor(null);
     const ok = await dialogs.confirm({
-      title: 'Delete Link',
-      message: `Удалить закладку "${bm.title || bm.url}"?`,
-      confirmLabel: 'Delete',
+      title: t('deleteLinkTitle'),
+      message: t('deleteLinkConfirm', bm.title || bm.url),
+      confirmLabel: t('delete'),
       danger: true
     });
     if (ok) deleteBookmark(bm.id);
@@ -142,8 +141,8 @@ export function BookmarkItem({ bm, board, dropMark }: Props) {
       <button
         ref={menuBtnRef}
         className="bm-menu"
-        title="Меню"
-        aria-label="menu"
+        title={t('menu')}
+        aria-label={t('menu')}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => {
           e.stopPropagation();
@@ -156,11 +155,11 @@ export function BookmarkItem({ bm, board, dropMark }: Props) {
       {menuAnchor && (
         <Popover anchor={menuAnchor} onClose={() => setMenuAnchor(null)}>
           <button onClick={onEdit}>
-            <EditIcon /> Edit
+            <EditIcon /> {t('edit')}
           </button>
           <div className="sep" />
           <button className="danger" onClick={onDelete}>
-            <TrashIcon /> Delete
+            <TrashIcon /> {t('delete')}
           </button>
         </Popover>
       )}

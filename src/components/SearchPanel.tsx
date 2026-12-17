@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/store/store';
 import { faviconFor } from '@/lib/favicon';
+import { t } from '@/lib/i18n';
 
 interface Props {
   onClose: () => void;
@@ -46,7 +47,7 @@ export function SearchPanel({ onClose }: Props) {
       <input
         ref={inputRef}
         type="text"
-        placeholder="Поиск по закладкам..."
+        placeholder={t('searchPlaceholder')}
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />

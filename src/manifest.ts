@@ -1,11 +1,14 @@
 import { defineManifest } from '@crxjs/vite-plugin';
 import pkg from '../package.json';
 
+// Строки манифеста берутся из public/_locales/<lang>/messages.json.
+
 export default defineManifest({
   manifest_version: 3,
-  name: 'TabVault',
+  name: '__MSG_extName__',
   version: pkg.version,
-  description: pkg.description,
+  description: '__MSG_extDescription__',
+  default_locale: 'en',
   permissions: ['storage', 'bookmarks', 'tabs', 'unlimitedStorage'],
   // Только для загрузки заголовков страниц; запрашивается при первом использовании.
   optional_host_permissions: ['<all_urls>'],
@@ -19,10 +22,10 @@ export default defineManifest({
   commands: {
     'save-current-tab': {
       suggested_key: { default: 'Ctrl+B', mac: 'Command+B' },
-      description: 'Сохранить текущую вкладку в TabVault'
+      description: '__MSG_cmdSaveTab__'
     }
   },
   action: {
-    default_title: 'Открыть TabVault'
+    default_title: '__MSG_actionTitle__'
   }
 });

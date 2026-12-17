@@ -34,6 +34,7 @@ Organize your bookmarks as **drag-and-drop boards** on a clean new-tab page. Mul
 | 🕶️ **Incognito mode** | Toggle to open every clicked link in an incognito window |
 | 🌓 **Themes & privacy** | Dark/light theme, on-the-fly blur to hide bookmarks |
 | 🖼️ **Custom wallpapers** | Upload an image or paste a URL |
+| 🌍 **English & Russian** | The UI follows your browser's language |
 | ⚙️ **Visual settings** | Toggles for animations, compact mode, favicons, descriptions |
 
 ### 📥 Install (users)
@@ -102,6 +103,10 @@ src/
   styles/global.css      # all styles
 ```
 
+### 🌍 Translations
+
+UI strings live in `public/_locales/<lang>/messages.json` (the standard WebExtensions format), and the browser picks the language from its own UI language, falling back to English. In code, use `t('key')` from `src/lib/i18n.ts`: keys are typed from the English file, so a typo fails `npm run typecheck`. To add a language, copy `public/_locales/en/` to a new folder named after the locale (for example `de`) and translate the `message` values. `npm test` checks that every locale has the same keys and placeholders.
+
 ### 🤝 Contributing
 
 Pull requests welcome. For bug reports use the **Open Bug Report Form** button inside the extension's Settings → Support, or [open an issue](https://github.com/LeoThe1st/tabvault/issues) directly.
@@ -132,6 +137,7 @@ Pull requests welcome. For bug reports use the **Open Bug Report Form** button i
 | 🕶️ **Incognito-режим** | Тумблер: все клики по закладкам открываются в инкогнито-окне |
 | 🌓 **Темы и приватность** | Тёмная/светлая тема, блюр содержимого на лету |
 | 🖼️ **Свои обои** | Картинка из URL или с диска |
+| 🌍 **Русский и английский** | Язык интерфейса — как у браузера |
 | ⚙️ **Визуальные настройки** | Тумблеры для анимаций, компактного режима, favicons, описаний |
 
 ### 📥 Установка (для пользователей)
@@ -199,6 +205,10 @@ src/
   lib/                   # uid, favicon, fetchMeta, parseUrls, openUrl
   styles/global.css      # все стили
 ```
+
+### 🌍 Переводы
+
+Строки интерфейса лежат в `public/_locales/<язык>/messages.json` (стандартный формат WebExtensions). Язык браузер выбирает сам, по языку своего интерфейса, а если перевода нет — показывает английский. В коде используйте `t('key')` из `src/lib/i18n.ts`: ключи типизированы по английскому файлу, так что опечатку поймает `npm run typecheck`. Чтобы добавить язык, скопируйте `public/_locales/en/` в папку с кодом локали (например, `de`) и переведите значения `message`. `npm test` проверяет, что у всех языков одинаковые ключи и плейсхолдеры.
 
 ### 🤝 Вклад
 

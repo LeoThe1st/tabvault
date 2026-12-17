@@ -1,0 +1,585 @@
+{
+  "extName": {
+    "message": "TabVault"
+  },
+  "extDescription": {
+    "message": "Визуальный менеджер закладок на новой вкладке: доски, drag-and-drop, быстрое сохранение, приватный режим."
+  },
+  "cmdSaveTab": {
+    "message": "Сохранить текущую вкладку в TabVault"
+  },
+  "actionTitle": {
+    "message": "Открыть TabVault"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "done": {
+    "message": "Готово"
+  },
+  "edit": {
+    "message": "Изменить"
+  },
+  "rename": {
+    "message": "Переименовать"
+  },
+  "reset": {
+    "message": "Сбросить"
+  },
+  "menu": {
+    "message": "Меню"
+  },
+  "collapse": {
+    "message": "Свернуть"
+  },
+  "search": {
+    "message": "Поиск"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "trash": {
+    "message": "Корзина"
+  },
+  "defaultPageName": {
+    "message": "Главная"
+  },
+  "newPageTitle": {
+    "message": "Новая страница"
+  },
+  "pageNameLabel": {
+    "message": "Название страницы"
+  },
+  "renamePageTitle": {
+    "message": "Переименовать страницу"
+  },
+  "sharePage": {
+    "message": "Поделиться страницей"
+  },
+  "pageJsonCopied": {
+    "message": "JSON страницы скопирован в буфер обмена."
+  },
+  "deletePageTitle": {
+    "message": "Удалить страницу"
+  },
+  "deletePageConfirm": {
+    "message": "Удалить страницу «$NAME$» со всеми досками?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageMenu": {
+    "message": "Меню страницы"
+  },
+  "defaultBoardFrequent": {
+    "message": "Часто используемые"
+  },
+  "defaultBoardStudy": {
+    "message": "Для учёбы"
+  },
+  "defaultBoardVideos": {
+    "message": "Видео и фильмы"
+  },
+  "defaultBoardWork": {
+    "message": "Работа"
+  },
+  "newBoardTitle": {
+    "message": "Новая доска"
+  },
+  "boardNameLabel": {
+    "message": "Название доски"
+  },
+  "addBoard": {
+    "message": "Добавить доску"
+  },
+  "editBoard": {
+    "message": "Изменить доску"
+  },
+  "shareBoard": {
+    "message": "Поделиться доской"
+  },
+  "boardJsonCopied": {
+    "message": "JSON доски скопирован в буфер обмена."
+  },
+  "deleteBoard": {
+    "message": "Удалить доску"
+  },
+  "deleteBoardConfirm": {
+    "message": "Удалить доску «$NAME$» со всеми закладками?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAllLinks": {
+    "message": "Открыть все ссылки"
+  },
+  "fetchAllTitles": {
+    "message": "Загрузить все заголовки"
+  },
+  "addLink": {
+    "message": "Добавить ссылку"
+  },
+  "fetchingTitle": {
+    "message": "Загружаю заголовок…"
+  },
+  "descriptionPlaceholder": {
+    "message": "Описание, необязательно (показывается под названием)"
+  },
+  "editLinkTitle": {
+    "message": "Изменить закладку"
+  },
+  "fieldUrl": {
+    "message": "Адрес"
+  },
+  "fieldTitle": {
+    "message": "Название"
+  },
+  "fieldDescription": {
+    "message": "Описание"
+  },
+  "deleteLinkTitle": {
+    "message": "Удалить закладку"
+  },
+  "deleteLinkConfirm": {
+    "message": "Удалить закладку «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "incognitoUnavailableTitle": {
+    "message": "Инкогнито недоступен"
+  },
+  "incognitoUnavailableMsg": {
+    "message": "Чтобы открывать ссылки в инкогнито, разрешите TabVault работать там.\nChrome: chrome://extensions → TabVault → Сведения → «Разрешить в режиме инкогнито».\nFirefox: about:addons → TabVault → «Запуск в приватных окнах»."
+  },
+  "import": {
+    "message": "Импорт"
+  },
+  "importOnlyInExtension": {
+    "message": "Доступно только в установленном расширении."
+  },
+  "importNoBookmarks": {
+    "message": "Закладки не найдены."
+  },
+  "importedBoards": {
+    "message": "Импортировано досок: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFolderFallback": {
+    "message": "Импорт"
+  },
+  "importBrowserBookmarks": {
+    "message": "Импорт закладок браузера"
+  },
+  "importLinksFromText": {
+    "message": "Импорт ссылок из текста/файла"
+  },
+  "importTextHint": {
+    "message": "Поддерживается HTML-экспорт закладок (Chrome / Firefox / Safari): названия закладок берутся прямо из файла. Можно также вставить любой текст со ссылками, они извлекаются автоматически."
+  },
+  "importTextLabel": {
+    "message": "Текст или HTML-экспорт"
+  },
+  "importTextPlaceholder": {
+    "message": "https://example.com\nКакой-то текст https://github.com\n…или вставьте содержимое bookmarks.html"
+  },
+  "importFetchTitle": {
+    "message": "Загружать названия для ссылок без названия"
+  },
+  "importFetchDesc": {
+    "message": "Если у ссылки нет названия (простой текст или пустая ссылка), попробовать получить заголовок страницы по сети. Для большого числа ссылок может быть медленно."
+  },
+  "importFetchToggle": {
+    "message": "Загружать названия"
+  },
+  "importProgressLabel": {
+    "message": "Загрузка названий:"
+  },
+  "importFound": {
+    "message": "Найдено:"
+  },
+  "importWithTitle": {
+    "message": "с названием:"
+  },
+  "importWithoutTitle": {
+    "message": "без названия:"
+  },
+  "importLoadFile": {
+    "message": "Загрузить файл"
+  },
+  "importAction": {
+    "message": "Импортировать"
+  },
+  "importedBoardName": {
+    "message": "Импорт $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "incognitoOn": {
+    "message": "Инкогнито: ссылки открываются в инкогнито"
+  },
+  "incognitoOff": {
+    "message": "Инкогнито: ссылки открываются обычно"
+  },
+  "selectionEnter": {
+    "message": "Режим выделения"
+  },
+  "selectionExit": {
+    "message": "Выйти из режима выделения"
+  },
+  "trashWithCount": {
+    "message": "Корзина ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "privacyOn": {
+    "message": "Размытие: вкл"
+  },
+  "privacyOff": {
+    "message": "Размытие: выкл"
+  },
+  "trashRetention": {
+    "message": "Элементы удаляются навсегда через 30 дней"
+  },
+  "trashEmpty": {
+    "message": "Корзина пуста"
+  },
+  "trashLinkFrom": {
+    "message": "закладка из «$BOARD$»",
+    "placeholders": {
+      "board": {
+        "content": "$1"
+      }
+    }
+  },
+  "trashBoardInfo": {
+    "message": "доска, закладок: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "restore": {
+    "message": "Восстановить"
+  },
+  "deleteForever": {
+    "message": "Удалить навсегда"
+  },
+  "deleteBoardForeverConfirm": {
+    "message": "Удалить доску «$NAME$» навсегда?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLinkForeverConfirm": {
+    "message": "Удалить закладку «$NAME$» навсегда?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyTrash": {
+    "message": "Очистить корзину"
+  },
+  "emptyTrashConfirm": {
+    "message": "Удалить навсегда все элементы корзины ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyAction": {
+    "message": "Очистить"
+  },
+  "deleteSelectedTitle": {
+    "message": "Удалить выделенные"
+  },
+  "deleteSelectedConfirm": {
+    "message": "Переместить выделенные закладки в корзину ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectionHint": {
+    "message": "Клик по закладке выделяет её · Перетащите для переноса"
+  },
+  "selectedSuffix": {
+    "message": "выделено"
+  },
+  "searchPlaceholder": {
+    "message": "Поиск по закладкам…"
+  },
+  "wallpaper": {
+    "message": "Обои"
+  },
+  "wallpaperFromUrlTitle": {
+    "message": "Обои по ссылке"
+  },
+  "imageUrlLabel": {
+    "message": "Адрес картинки"
+  },
+  "wallpaperTooLarge": {
+    "message": "Файл слишком большой (максимум 25 МБ)."
+  },
+  "wallpaperFromUrl": {
+    "message": "По ссылке"
+  },
+  "wallpaperFromComputer": {
+    "message": "С компьютера"
+  },
+  "wallpaperRemove": {
+    "message": "Убрать обои"
+  },
+  "hotkeysTitle": {
+    "message": "Горячие клавиши"
+  },
+  "hotkeysIntro": {
+    "message": "Назначьте свои сочетания клавиш. Нажмите на кнопку справа от действия и наберите комбинацию."
+  },
+  "hotkeysEscHint": {
+    "message": "отменить запись"
+  },
+  "hotkeysBackspaceHint": {
+    "message": "очистить"
+  },
+  "hotkeysNote": {
+    "message": "Хоткеи не срабатывают, пока фокус в поле ввода. Некоторые сочетания может перехватывать браузер: если не работает, выберите другое."
+  },
+  "resetHotkeysTitle": {
+    "message": "Сбросить хоткеи"
+  },
+  "resetHotkeysMsg": {
+    "message": "Все привязки вернутся к значениям по умолчанию."
+  },
+  "resetToDefaults": {
+    "message": "Сбросить по умолчанию"
+  },
+  "hkSearchTitle": {
+    "message": "Поиск"
+  },
+  "hkSearchDesc": {
+    "message": "Открыть или закрыть панель поиска"
+  },
+  "hkSettingsTitle": {
+    "message": "Настройки"
+  },
+  "hkSettingsDesc": {
+    "message": "Открыть это окно"
+  },
+  "hkTrashTitle": {
+    "message": "Корзина"
+  },
+  "hkTrashDesc": {
+    "message": "Открыть удалённое"
+  },
+  "hkPrivacyTitle": {
+    "message": "Размытие досок"
+  },
+  "hkPrivacyDesc": {
+    "message": "Включить или выключить размытие досок"
+  },
+  "hkIncognitoTitle": {
+    "message": "Открывать в инкогнито"
+  },
+  "hkIncognitoDesc": {
+    "message": "Переключить открытие ссылок в инкогнито"
+  },
+  "hkSelectionTitle": {
+    "message": "Режим выделения"
+  },
+  "hkSelectionDesc": {
+    "message": "Войти в множественное выделение или выйти из него"
+  },
+  "hkNewBoardTitle": {
+    "message": "Новая доска"
+  },
+  "hkNewBoardDesc": {
+    "message": "Создать доску на текущей странице"
+  },
+  "hkNextWsTitle": {
+    "message": "Следующая страница"
+  },
+  "hkNextWsDesc": {
+    "message": "Перейти на следующую страницу"
+  },
+  "hkPrevWsTitle": {
+    "message": "Предыдущая страница"
+  },
+  "hkPrevWsDesc": {
+    "message": "Перейти на предыдущую страницу"
+  },
+  "hkNeedModifier": {
+    "message": "Нужно сочетание с модификатором (Ctrl/Alt/Shift/Meta) или F-клавиша"
+  },
+  "hkTaken": {
+    "message": "Было занято: «$ACTION$». Сохранено здесь, прежний хоткей сброшен.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "hkPress": {
+    "message": "Нажмите сочетание клавиш…"
+  },
+  "hkNotSet": {
+    "message": "— не задано —"
+  },
+  "hkRecordingTip": {
+    "message": "Esc — отменить, Backspace — очистить"
+  },
+  "hkClickTip": {
+    "message": "Нажмите и наберите комбинацию"
+  },
+  "hkClear": {
+    "message": "Очистить"
+  },
+  "tabGeneral": {
+    "message": "Основные"
+  },
+  "tabSupport": {
+    "message": "Поддержка"
+  },
+  "sectionAppearance": {
+    "message": "Внешний вид"
+  },
+  "themeTitle": {
+    "message": "Тема"
+  },
+  "themeDesc": {
+    "message": "Светлое или тёмное оформление интерфейса"
+  },
+  "themeDark": {
+    "message": "Тёмная"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "animationsTitle": {
+    "message": "Анимации"
+  },
+  "animationsDesc": {
+    "message": "Плавные переходы при появлении меню, досок, диалогов"
+  },
+  "compactTitle": {
+    "message": "Компактный режим"
+  },
+  "compactDesc": {
+    "message": "Уменьшает отступы внутри досок и карточек закладок"
+  },
+  "faviconsTitle": {
+    "message": "Показывать favicons"
+  },
+  "faviconsDesc": {
+    "message": "Иконки сайтов рядом с названиями закладок"
+  },
+  "descriptionsTitle": {
+    "message": "Показывать описания"
+  },
+  "descriptionsDesc": {
+    "message": "Текст описания под названием закладки (если задан)"
+  },
+  "sectionPermissions": {
+    "message": "Разрешения"
+  },
+  "siteAccessTitle": {
+    "message": "Загружать заголовки страниц"
+  },
+  "siteAccessDesc": {
+    "message": "Доступ к сайтам нужен только для того, чтобы подтянуть название и описание страницы при добавлении или импорте закладок. Без него вместо названия будет адрес."
+  },
+  "siteAccessToggle": {
+    "message": "Доступ к сайтам"
+  },
+  "sectionDanger": {
+    "message": "Опасная зона"
+  },
+  "resetAllTitle": {
+    "message": "Сбросить всё"
+  },
+  "resetAllDesc": {
+    "message": "Удалит все страницы, доски, закладки и настройки. Откат невозможен."
+  },
+  "resetAllConfirm": {
+    "message": "Сбросить всё? Все доски и закладки будут удалены без возможности восстановления."
+  },
+  "contactTitle": {
+    "message": "Связь"
+  },
+  "contactDesc": {
+    "message": "Вопросы и обратная связь — через GitHub Issues:"
+  },
+  "goToGithub": {
+    "message": "Перейти на GitHub"
+  },
+  "versionLabel": {
+    "message": "Версия $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "bugTitle": {
+    "message": "Нашли баг?"
+  },
+  "bugDesc": {
+    "message": "Помогите быстрее починить: опишите проблему подробно."
+  },
+  "bugIncludeTitle": {
+    "message": "Что включить:"
+  },
+  "bugInclude1": {
+    "message": "Что должно было произойти."
+  },
+  "bugInclude2": {
+    "message": "Что произошло на самом деле."
+  },
+  "bugInclude3": {
+    "message": "Шаги для воспроизведения."
+  },
+  "bugInclude4": {
+    "message": "Браузер и версия ОС."
+  },
+  "bugOpenForm": {
+    "message": "Открыть форму баг-репорта"
+  },
+  "bugFormNote": {
+    "message": "Откроет шаблон issue с уже заполненными полями."
+  }
+}

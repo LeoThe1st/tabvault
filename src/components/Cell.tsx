@@ -2,6 +2,7 @@ import { useDroppable } from '@dnd-kit/core';
 import { useStore } from '@/store/store';
 import { useDialogs } from '@/dialogs/DialogHost';
 import { PlusIcon } from './icons';
+import { t } from '@/lib/i18n';
 
 interface Props {
   wsId: string;
@@ -31,8 +32,8 @@ export function Cell({ wsId, col, row, near, dragActive, dropActive }: Props) {
   const onClick = async () => {
     if (dragActive) return;
     const name = await dialogs.prompt({
-      title: 'New Board',
-      label: 'Board Name',
+      title: t('newBoardTitle'),
+      label: t('boardNameLabel'),
       required: true
     });
     if (name) addBoard(wsId, name, col, row);
@@ -47,7 +48,7 @@ export function Cell({ wsId, col, row, near, dragActive, dropActive }: Props) {
       onClick={onClick}
     >
       <PlusIcon width={16} height={16} />
-      <span>ADD BOARD</span>
+      <span>{t('addBoard')}</span>
     </button>
   );
 }

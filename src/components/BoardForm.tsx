@@ -5,6 +5,7 @@ import { normalizeUrl } from '@/lib/normalizeUrl';
 import { uid } from '@/lib/uid';
 import { useStore } from '@/store/store';
 import type { Board } from '@/store/types';
+import { t } from '@/lib/i18n';
 
 type Stage =
   | { kind: 'url' }
@@ -39,7 +40,7 @@ export function BoardForm({ board, onClose }: Props) {
     return (
       <div className="fetching">
         <div className="spinner" />
-        <span>Fetching title…</span>
+        <span>{t('fetchingTitle')}</span>
       </div>
     );
   }
@@ -77,7 +78,7 @@ export function BoardForm({ board, onClose }: Props) {
         />
         <textarea
           maxLength={2000}
-          placeholder="Optional description (shown below title)"
+          placeholder={t('descriptionPlaceholder')}
           value={desc}
           onChange={(e) => setDesc(e.target.value)}
         />
@@ -86,10 +87,10 @@ export function BoardForm({ board, onClose }: Props) {
         </div>
         <div className="row">
           <button className="btn-primary" onClick={submit}>
-            Add Link
+            {t('addLink')}
           </button>
           <button className="btn-danger" onClick={onClose}>
-            Cancel
+            {t('cancel')}
           </button>
         </div>
       </div>
@@ -118,10 +119,10 @@ export function BoardForm({ board, onClose }: Props) {
       />
       <div className="row">
         <button className="btn-primary" onClick={() => void startFetch()}>
-          Add Link
+          {t('addLink')}
         </button>
         <button className="btn-danger" onClick={onClose}>
-          Cancel
+          {t('cancel')}
         </button>
       </div>
     </div>

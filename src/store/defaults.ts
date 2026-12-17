@@ -1,6 +1,7 @@
 import { uid } from '@/lib/uid';
 import type { State } from './types';
 import { DEFAULT_HOTKEYS, MAX_COLS } from './types';
+import { t } from '@/lib/i18n';
 
 export function defaultState(): State {
   const wsId = uid();
@@ -19,13 +20,13 @@ export function defaultState(): State {
     workspaces: [
       {
         id: wsId,
-        name: 'Home',
+        name: t('defaultPageName'),
         cols: MAX_COLS,
         boards: [
-          { id: uid(), name: 'Frequently used', col: 0, row: 0, bookmarks: [] },
-          { id: uid(), name: 'For studying', col: 1, row: 0, bookmarks: [] },
-          { id: uid(), name: 'Videos and films', col: 2, row: 0, bookmarks: [] },
-          { id: uid(), name: 'Work', col: 3, row: 0, bookmarks: [] }
+          { id: uid(), name: t('defaultBoardFrequent'), col: 0, row: 0, bookmarks: [] },
+          { id: uid(), name: t('defaultBoardStudy'), col: 1, row: 0, bookmarks: [] },
+          { id: uid(), name: t('defaultBoardVideos'), col: 2, row: 0, bookmarks: [] },
+          { id: uid(), name: t('defaultBoardWork'), col: 3, row: 0, bookmarks: [] }
         ]
       }
     ]
