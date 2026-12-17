@@ -56,6 +56,7 @@ export function migrateState(s: State): State {
   if (typeof s.showDescriptions !== 'boolean') s.showDescriptions = true;
   if (typeof s.openInIncognito !== 'boolean') s.openInIncognito = false;
   if (!isLanguagePref(s.language)) s.language = 'auto';
+  if (s.theme !== 'dark' && s.theme !== 'light' && s.theme !== 'system') s.theme = 'dark';
   // hotkeys — поле могло отсутствовать или быть неполным, дополняем дефолтами
   if (!s.hotkeys || typeof s.hotkeys !== 'object') s.hotkeys = { ...DEFAULT_HOTKEYS };
   else {

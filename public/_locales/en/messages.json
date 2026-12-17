@@ -482,13 +482,16 @@
     "message": "Theme"
   },
   "themeDesc": {
-    "message": "Light or dark interface"
+    "message": "Light, dark, or the same as your system"
   },
   "themeDark": {
     "message": "Dark"
   },
   "themeLight": {
     "message": "Light"
+  },
+  "themeSystem": {
+    "message": "System"
   },
   "languageTitle": {
     "message": "Language"

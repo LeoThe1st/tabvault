@@ -71,6 +71,7 @@ describe('migrateState', () => {
     s.hotkeys = { search: 'Ctrl+K' } as State['hotkeys'];
     s.activeWsId = 'missing';
     (s as { language: unknown }).language = 'klingon';
+    (s as { theme: unknown }).theme = 'sepia';
 
     migrateState(s);
 
@@ -80,5 +81,6 @@ describe('migrateState', () => {
     expect(s.hotkeys.newBoard).toBe(DEFAULT_HOTKEYS.newBoard);
     expect(s.activeWsId).toBe(s.workspaces[0].id);
     expect(s.language).toBe('auto');
+    expect(s.theme).toBe('dark');
   });
 });

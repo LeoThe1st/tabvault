@@ -482,13 +482,16 @@
     "message": "Тема"
   },
   "themeDesc": {
-    "message": "Светлое или тёмное оформление интерфейса"
+    "message": "Светлое, тёмное или как в системе"
   },
   "themeDark": {
     "message": "Тёмная"
   },
   "themeLight": {
     "message": "Светлая"
+  },
+  "themeSystem": {
+    "message": "Как в системе"
   },
   "languageTitle": {
     "message": "Язык"

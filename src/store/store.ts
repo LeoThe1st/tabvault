@@ -6,7 +6,7 @@ import { applyPending, readPending, removePending, subscribePending } from './pe
 import { defaultState } from './defaults';
 import { compactColumn, migrateState } from './migrate';
 import { setLanguage, type LanguagePref } from '@/lib/i18n';
-import type { Bookmark, Board, HotkeyAction, State, Theme, TrashEntry, Workspace } from './types';
+import type { Bookmark, Board, HotkeyAction, State, ThemePref, TrashEntry, Workspace } from './types';
 import { DEFAULT_HOTKEYS, INBOX_NAME, MAX_COLS, STORAGE_KEY } from './types';
 
 interface Actions {
@@ -32,7 +32,7 @@ interface Actions {
     target: { bookmarkId: string; before: boolean } | null
   ) => void;
 
-  setTheme: (t: Theme) => void;
+  setTheme: (t: ThemePref) => void;
   setLanguage: (l: LanguagePref) => void;
   toggleTheme: () => void;
   setPrivacy: (p: boolean) => void;

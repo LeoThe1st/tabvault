@@ -13,6 +13,7 @@ import { SelectionBar } from '@/components/SelectionBar';
 import { TrashDialog } from '@/components/TrashDialog';
 import { Wallpaper } from '@/components/Wallpaper';
 import { uiLocale } from '@/lib/i18n';
+import { useResolvedTheme } from '@/lib/theme';
 import { t } from '@/lib/i18n';
 
 export function App() {
@@ -36,7 +37,7 @@ function BodySelectingClass() {
 function Root() {
   const dialogs = useDialogs();
   const selection = useSelection();
-  const theme = useStore((s) => s.theme);
+  const theme = useResolvedTheme(useStore((s) => s.theme));
   // Подписка нужна, чтобы при смене языка перерисовалось всё дерево.
   const language = useStore((s) => s.language);
   const privacy = useStore((s) => s.privacy);

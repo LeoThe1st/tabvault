@@ -34,6 +34,8 @@ export interface LegacyColumn {
 }
 
 export type Theme = 'dark' | 'light';
+/** Выбор в настройках: 'system' — как в ОС. */
+export type ThemePref = Theme | 'system';
 
 export type HotkeyAction =
   | 'search'
@@ -94,7 +96,7 @@ export interface TrashedBoard {
 export type TrashEntry = TrashedBookmark | TrashedBoard;
 
 export interface State {
-  theme: Theme;
+  theme: ThemePref;
   /** Язык интерфейса: 'auto' — как в браузере. */
   language: LanguagePref;
   privacy: boolean;

@@ -6,9 +6,15 @@ import { Toggle } from './Toggle';
 import { HotkeysTab } from './HotkeysTab';
 import { CloseIcon, GearIcon, TrashIcon } from './icons';
 import { ensureHostAccess, hasHostAccess, revokeHostAccess } from '@/lib/hostAccess';
-import { LANGUAGES, type LanguagePref } from '@/lib/i18n';
+import { LANGUAGES, t, type LanguagePref, type MessageKey } from '@/lib/i18n';
+import type { ThemePref } from '@/store/types';
 import pkg from '../../package.json';
-import { t } from '@/lib/i18n';
+
+const THEME_OPTIONS: Array<[ThemePref, MessageKey]> = [
+  ['system', 'themeSystem'],
+  ['light', 'themeLight'],
+  ['dark', 'themeDark']
+];
 
 const REPO = 'LeoThe1st/tabvault';
 const VERSION = pkg.version;
@@ -123,18 +129,15 @@ function GeneralTab() {
           desc={t('themeDesc')}
           control={
             <div className="seg">
-              <button
-                className={'seg-btn' + (theme === 'dark' ? ' active' : '')}
-                onClick={() => setTheme('dark')}
-              >
-                {t('themeDark')}
-              </button>
-              <button
-                className={'seg-btn' + (theme === 'light' ? ' active' : '')}
-                onClick={() => setTheme('light')}
-              >
-                {t('themeLight')}
-              </button>
+              {THEME_OPTIONS.map(([value, label]) => (
+                <button
+                  key={value}
+                  className={'seg-btn' + (theme === value ? ' active' : '')}
+                  onClick={() => setTheme(value)}
+                >
+                  {t(label)}
+                </button>
+              ))}
             </div>
           }
         />

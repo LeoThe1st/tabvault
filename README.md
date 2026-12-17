@@ -32,7 +32,7 @@ Organize your bookmarks as **drag-and-drop boards** on a clean new-tab page. Mul
 | 🗑️ **Soft-delete trash** | 30-day recovery window; restore or purge anytime |
 | ☑️ **Bulk selection** | Multi-select bookmarks to move or delete in one go |
 | 🕶️ **Incognito mode** | Toggle to open every clicked link in an incognito window |
-| 🌓 **Themes & privacy** | Dark/light theme, on-the-fly blur to hide bookmarks |
+| 🌓 **Themes & privacy** | Dark, light or system theme, on-the-fly blur to hide bookmarks |
 | 🖼️ **Custom wallpapers** | Upload an image or paste a URL |
 | 🌍 **English & Russian** | Follows your browser's language, or pick one in Settings |
 | ⚙️ **Visual settings** | Toggles for animations, compact mode, favicons, descriptions |
@@ -135,7 +135,7 @@ Pull requests welcome. For bug reports use the **Open Bug Report Form** button i
 | 🗑️ **Soft-delete корзина** | Окно восстановления 30 дней; восстанавливай или чисти когда хочешь |
 | ☑️ **Массовое выделение** | Выбери несколько закладок, перенеси или удали оптом |
 | 🕶️ **Incognito-режим** | Тумблер: все клики по закладкам открываются в инкогнито-окне |
-| 🌓 **Темы и приватность** | Тёмная/светлая тема, блюр содержимого на лету |
+| 🌓 **Темы и приватность** | Тёмная, светлая или как в системе, блюр содержимого на лету |
 | 🖼️ **Свои обои** | Картинка из URL или с диска |
 | 🌍 **Русский и английский** | Как в браузере или на выбор в настройках |
 | ⚙️ **Визуальные настройки** | Тумблеры для анимаций, компактного режима, favicons, описаний |
