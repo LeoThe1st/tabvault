@@ -109,3 +109,9 @@ describe('язык', () => {
     expect(t('settings')).toBe('Settings');
   });
 });
+
+describe('значения по умолчанию', () => {
+  it('новым пользователям тема берётся из системы, язык — из браузера', () => {
+    expect(defaultState()).toMatchObject({ theme: 'system', language: 'auto' });
+  });
+});

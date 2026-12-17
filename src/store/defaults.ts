@@ -6,7 +6,7 @@ import { t } from '@/lib/i18n';
 export function defaultState(): State {
   const wsId = uid();
   return {
-    theme: 'dark',
+    theme: 'system',
     language: 'auto',
     privacy: false,
     openInIncognito: false,
