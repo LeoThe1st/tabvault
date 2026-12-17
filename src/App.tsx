@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useStore, attachExternalSync, useHydrated } from '@/store/store';
 import { DialogHost, useDialogs } from '@/dialogs/DialogHost';
 import { SelectionProvider, useSelection } from '@/contexts/SelectionContext';
@@ -32,7 +32,7 @@ export function App() {
 
 function BodySelectingClass() {
   const { active } = useSelection();
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('selecting', active);
   }, [active]);
   return null;
@@ -64,7 +64,9 @@ function Root() {
     [workspaces, activeWsId]
   );
 
-  useEffect(() => {
+  // Классы и тема на <body> — в layout-эффектах: они применяются до отрисовки
+  // кадра, иначе первый кадр с досками выходит, например, без размытия.
+  useLayoutEffect(() => {
     document.body.dataset.theme = theme;
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -73,31 +75,31 @@ function Root() {
     cacheThemePref(themePref);
   }, [themePref]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = uiLocale();
   }, [language]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('privacy', privacy);
   }, [privacy]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('no-anims', !animations);
   }, [animations]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('compact', compact);
   }, [compact]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('hide-favicons', !showFavicons);
   }, [showFavicons]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('hide-descriptions', !showDescriptions);
   }, [showDescriptions]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('has-bg', !!bgImage);
   }, [bgImage]);
 
