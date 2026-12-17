@@ -27,8 +27,13 @@ async function readRaw(): Promise<RawSnapshot | null> {
   return v as RawSnapshot;
 }
 
+/** Последний снимок, записанный этой вкладкой: storage.onChanged приходит и
+ *  самому писателю, и без фильтра вкладка перезаписывала бы своё же эхо. */
+let lastWritten: string | null = null;
+
 async function writeRaw(snap: RawSnapshot): Promise<void> {
   if (isExtension) {
+    lastWritten = JSON.stringify(snap);
     await browser.storage.local.set({ [STORAGE_KEY]: snap });
     return;
   }
@@ -68,6 +73,7 @@ export function subscribeExternalChanges(onChange: (next: State) => void): () =>
     if (!c) return;
     const v = c.newValue;
     if (!v) return;
+    if (lastWritten !== null && JSON.stringify(v) === lastWritten) return;
     const next = (v && typeof v === 'object' && 'state' in v
       ? (v as { state: State }).state
       : v) as State;
