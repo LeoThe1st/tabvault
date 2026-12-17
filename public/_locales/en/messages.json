@@ -490,6 +490,15 @@
   "themeLight": {
     "message": "Light"
   },
+  "languageTitle": {
+    "message": "Language"
+  },
+  "languageDesc": {
+    "message": "\"Auto\" follows your browser's language. The extension's name in browser menus always does."
+  },
+  "languageAuto": {
+    "message": "Auto"
+  },
   "animationsTitle": {
     "message": "Animations"
   },

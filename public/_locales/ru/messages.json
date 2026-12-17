@@ -490,6 +490,15 @@
   "themeLight": {
     "message": "Светлая"
   },
+  "languageTitle": {
+    "message": "Язык"
+  },
+  "languageDesc": {
+    "message": "«Авто» — как в браузере. Название расширения в меню браузера всегда на языке браузера."
+  },
+  "languageAuto": {
+    "message": "Авто"
+  },
   "animationsTitle": {
     "message": "Анимации"
   },

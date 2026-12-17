@@ -1,4 +1,5 @@
 import { uid } from '@/lib/uid';
+import { isLanguagePref } from '@/lib/i18n';
 import type { State, Workspace } from './types';
 import { DEFAULT_HOTKEYS, MAX_COLS, TRASH_TTL_MS } from './types';
 
@@ -54,6 +55,7 @@ export function migrateState(s: State): State {
   if (typeof s.showFavicons !== 'boolean') s.showFavicons = true;
   if (typeof s.showDescriptions !== 'boolean') s.showDescriptions = true;
   if (typeof s.openInIncognito !== 'boolean') s.openInIncognito = false;
+  if (!isLanguagePref(s.language)) s.language = 'auto';
   // hotkeys — поле могло отсутствовать или быть неполным, дополняем дефолтами
   if (!s.hotkeys || typeof s.hotkeys !== 'object') s.hotkeys = { ...DEFAULT_HOTKEYS };
   else {

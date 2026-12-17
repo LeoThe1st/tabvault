@@ -70,6 +70,7 @@ describe('migrateState', () => {
     delete (s as Partial<State>).compact;
     s.hotkeys = { search: 'Ctrl+K' } as State['hotkeys'];
     s.activeWsId = 'missing';
+    (s as { language: unknown }).language = 'klingon';
 
     migrateState(s);
 
@@ -78,5 +79,6 @@ describe('migrateState', () => {
     expect(s.hotkeys.search).toBe('Ctrl+K');
     expect(s.hotkeys.newBoard).toBe(DEFAULT_HOTKEYS.newBoard);
     expect(s.activeWsId).toBe(s.workspaces[0].id);
+    expect(s.language).toBe('auto');
   });
 });

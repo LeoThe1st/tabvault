@@ -6,6 +6,7 @@ import { Toggle } from './Toggle';
 import { HotkeysTab } from './HotkeysTab';
 import { CloseIcon, GearIcon, TrashIcon } from './icons';
 import { ensureHostAccess, hasHostAccess, revokeHostAccess } from '@/lib/hostAccess';
+import { LANGUAGES, type LanguagePref } from '@/lib/i18n';
 import pkg from '../../package.json';
 import { t } from '@/lib/i18n';
 
@@ -79,6 +80,8 @@ function GeneralTab() {
   const dialogs = useDialogs();
   const theme = useStore((s) => s.theme);
   const setTheme = useStore((s) => s.setTheme);
+  const language = useStore((s) => s.language);
+  const setLanguage = useStore((s) => s.setLanguage);
   const animations = useStore((s) => s.animations);
   const setAnimations = useStore((s) => s.setAnimations);
   const compact = useStore((s) => s.compact);
@@ -132,6 +135,24 @@ function GeneralTab() {
               >
                 {t('themeLight')}
               </button>
+            </div>
+          }
+        />
+        <SettingRow
+          title={t('languageTitle')}
+          desc={t('languageDesc')}
+          control={
+            <div className="seg">
+              {(['auto', ...LANGUAGES.map((l) => l.code)] as LanguagePref[]).map((code) => (
+                <button
+                  key={code}
+                  lang={code === 'auto' ? undefined : code}
+                  className={'seg-btn' + (language === code ? ' active' : '')}
+                  onClick={() => setLanguage(code)}
+                >
+                  {code === 'auto' ? t('languageAuto') : LANGUAGES.find((l) => l.code === code)!.name}
+                </button>
+              ))}
             </div>
           }
         />

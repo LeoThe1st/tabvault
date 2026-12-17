@@ -5,6 +5,7 @@ vi.mock('@/lib/browser', () => ({ browser: {}, isExtension: false }));
 
 const { useStore } = await import('./store');
 const { defaultState } = await import('./defaults');
+const { t, getLanguage } = await import('@/lib/i18n');
 
 const S = () => useStore.getState();
 const ws = () => S().workspaces.find((w) => w.id === S().activeWsId)!;
@@ -95,5 +96,16 @@ describe('workspaces', () => {
     expect(S().activeWsId).not.toBe(first);
     S().deleteWorkspace(S().activeWsId);
     expect(S().activeWsId).toBe(first);
+  });
+});
+
+describe('язык', () => {
+  it('setLanguage сразу переключает t() и сохраняется в состоянии', () => {
+    S().setLanguage('ru');
+    expect(S().language).toBe('ru');
+    expect(getLanguage()).toBe('ru');
+    expect(t('settings')).toBe('Настройки');
+    S().setLanguage('auto');
+    expect(t('settings')).toBe('Settings');
   });
 });

@@ -5,6 +5,7 @@ import { chromeStorage, subscribeExternalChanges } from './storage';
 import { applyPending, readPending, removePending, subscribePending } from './pending';
 import { defaultState } from './defaults';
 import { compactColumn, migrateState } from './migrate';
+import { setLanguage, type LanguagePref } from '@/lib/i18n';
 import type { Bookmark, Board, HotkeyAction, State, Theme, TrashEntry, Workspace } from './types';
 import { DEFAULT_HOTKEYS, INBOX_NAME, MAX_COLS, STORAGE_KEY } from './types';
 
@@ -32,6 +33,7 @@ interface Actions {
   ) => void;
 
   setTheme: (t: Theme) => void;
+  setLanguage: (l: LanguagePref) => void;
   toggleTheme: () => void;
   setPrivacy: (p: boolean) => void;
   setOpenInIncognito: (v: boolean) => void;
@@ -240,6 +242,7 @@ export const useStore = create<Store>()(
       },
 
       setTheme: (t) => set({ theme: t }),
+      setLanguage: (l) => set({ language: l }),
       toggleTheme: () => set({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
       setPrivacy: (p) => set({ privacy: p }),
       setOpenInIncognito: (v) => set({ openInIncognito: v }),
@@ -379,6 +382,7 @@ export const useStore = create<Store>()(
       version: 1,
       partialize: (s): State => ({
         theme: s.theme,
+        language: s.language,
         privacy: s.privacy,
         openInIncognito: s.openInIncognito,
         animations: s.animations,
@@ -401,6 +405,13 @@ export const useStore = create<Store>()(
     }
   )
 );
+
+// Язык для t() обновляем подпиской, созданной раньше React-подписок:
+// к моменту перерисовки компонентов t() уже отдаёт строки на новом языке.
+setLanguage(useStore.getState().language);
+useStore.subscribe((s, prev) => {
+  if (s.language !== prev.language) setLanguage(s.language);
+});
 
 export { ensureInbox } from './inbox';
 

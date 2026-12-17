@@ -1,4 +1,4 @@
-import type { MessageKey } from '@/lib/i18n';
+import type { LanguagePref, MessageKey } from '@/lib/i18n';
 export interface Bookmark {
   id: string;
   url: string;
@@ -95,6 +95,8 @@ export type TrashEntry = TrashedBookmark | TrashedBoard;
 
 export interface State {
   theme: Theme;
+  /** Язык интерфейса: 'auto' — как в браузере. */
+  language: LanguagePref;
   privacy: boolean;
   openInIncognito: boolean;
   animations: boolean;

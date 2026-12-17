@@ -7,6 +7,7 @@ export function defaultState(): State {
   const wsId = uid();
   return {
     theme: 'dark',
+    language: 'auto',
     privacy: false,
     openInIncognito: false,
     animations: true,

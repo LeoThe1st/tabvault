@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import en from '../../public/_locales/en/messages.json';
 import ru from '../../public/_locales/ru/messages.json';
-import { formatMessage, t, timeAgo } from './i18n';
+import { formatMessage, getLanguage, setLanguage, t, timeAgo, uiLocale } from './i18n';
 
 type Messages = Record<string, { message: string; placeholders?: Record<string, { content: string }> }>;
 const locales: Record<string, Messages> = { en, ru };
@@ -67,5 +67,27 @@ describe('timeAgo', () => {
     expect(timeAgo(now - 5 * 60_000, now)).toBe('5 minutes ago');
     expect(timeAgo(now - 3 * 3600_000, now)).toBe('3 hours ago');
     expect(timeAgo(now - 2 * 86400_000, now)).toBe('2 days ago');
+  });
+});
+
+describe('выбор языка', () => {
+  it('явный язык берёт строки из встроенного словаря, auto — возвращает браузерный', () => {
+    try {
+      setLanguage('ru');
+      expect(t('cancel')).toBe('Отмена');
+      expect(t('deleteBoardConfirm', 'Работа')).toBe('Удалить доску «Работа» со всеми закладками?');
+      expect(uiLocale()).toBe('ru');
+      expect(timeAgo(Date.UTC(2026, 0, 10) - 5 * 60_000, Date.UTC(2026, 0, 10))).toBe('5 минут назад');
+
+      setLanguage('auto');
+      expect(t('cancel')).toBe('Cancel');
+    } finally {
+      setLanguage('auto');
+    }
+  });
+
+  it('неизвестное значение превращается в auto', () => {
+    setLanguage('de' as never);
+    expect(getLanguage()).toBe('auto');
   });
 });
