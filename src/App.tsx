@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useStore, attachExternalSync } from '@/store/store';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useStore, attachExternalSync, useHydrated } from '@/store/store';
 import { DialogHost, useDialogs } from '@/dialogs/DialogHost';
 import { SelectionProvider, useSelection } from '@/contexts/SelectionContext';
 import { useHotkeys } from '@/hooks/useHotkeys';
@@ -12,8 +12,15 @@ import { FabColumn } from '@/components/FabColumn';
 import { SelectionBar } from '@/components/SelectionBar';
 import { TrashDialog } from '@/components/TrashDialog';
 import { Wallpaper } from '@/components/Wallpaper';
+import { uiLocale } from '@/lib/i18n';
+import { cacheThemePref, useResolvedTheme } from '@/lib/theme';
+import { t } from '@/lib/i18n';
 
 export function App() {
+  // До загрузки настроек из storage ничего не рисуем: иначе на мгновение
+  // видны доски и тема по умолчанию. Фон уже нужного цвета благодаря theme-init.js.
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
   return (
     <DialogHost>
       <SelectionProvider>
@@ -25,7 +32,7 @@ export function App() {
 
 function BodySelectingClass() {
   const { active } = useSelection();
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('selecting', active);
   }, [active]);
   return null;
@@ -34,7 +41,10 @@ function BodySelectingClass() {
 function Root() {
   const dialogs = useDialogs();
   const selection = useSelection();
-  const theme = useStore((s) => s.theme);
+  const themePref = useStore((s) => s.theme);
+  const theme = useResolvedTheme(themePref);
+  // Подписка нужна, чтобы при смене языка перерисовалось всё дерево.
+  const language = useStore((s) => s.language);
   const privacy = useStore((s) => s.privacy);
   const animations = useStore((s) => s.animations);
   const compact = useStore((s) => s.compact);
@@ -54,31 +64,42 @@ function Root() {
     [workspaces, activeWsId]
   );
 
-  useEffect(() => {
+  // Классы и тема на <body> — в layout-эффектах: они применяются до отрисовки
+  // кадра, иначе первый кадр с досками выходит, например, без размытия.
+  useLayoutEffect(() => {
     document.body.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   useEffect(() => {
+    cacheThemePref(themePref);
+  }, [themePref]);
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = uiLocale();
+  }, [language]);
+
+  useLayoutEffect(() => {
     document.body.classList.toggle('privacy', privacy);
   }, [privacy]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('no-anims', !animations);
   }, [animations]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('compact', compact);
   }, [compact]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('hide-favicons', !showFavicons);
   }, [showFavicons]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('hide-descriptions', !showDescriptions);
   }, [showDescriptions]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.body.classList.toggle('has-bg', !!bgImage);
   }, [bgImage]);
 
@@ -111,8 +132,8 @@ function Root() {
     newBoard: async () => {
       if (!activeWs) return;
       const name = await dialogs.prompt({
-        title: 'New Board',
-        label: 'Board Name',
+        title: t('newBoardTitle'),
+        label: t('boardNameLabel'),
         required: true
       });
       if (!name) return;

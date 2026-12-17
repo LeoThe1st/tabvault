@@ -3,6 +3,7 @@ import { useStore } from '@/store/store';
 import { useDialogs } from '@/dialogs/DialogHost';
 import { Popover } from './Popover';
 import { LinkIcon, TrashIcon, UploadIcon, WallpaperIcon } from './icons';
+import { t } from '@/lib/i18n';
 
 export function BackgroundPicker() {
   const dialogs = useDialogs();
@@ -14,8 +15,8 @@ export function BackgroundPicker() {
   const onUrl = async () => {
     setAnchor(null);
     const url = await dialogs.prompt({
-      title: 'Обои из URL',
-      label: 'Image URL',
+      title: t('wallpaperFromUrlTitle'),
+      label: t('imageUrlLabel'),
       required: true,
       placeholder: 'https://example.com/bg.jpg'
     });
@@ -33,8 +34,8 @@ export function BackgroundPicker() {
     if (!file) return;
     if (file.size > 25 * 1024 * 1024) {
       await dialogs.alert({
-        title: 'Обои',
-        message: 'Файл слишком большой (максимум 25 МБ).'
+        title: t('wallpaper'),
+        message: t('wallpaperTooLarge')
       });
       return;
     }
@@ -51,8 +52,8 @@ export function BackgroundPicker() {
     <div className="fab fab-bl">
       <button
         className="fab-btn"
-        title="Обои"
-        aria-label="wallpaper"
+        title={t('wallpaper')}
+        aria-label={t('wallpaper')}
         onClick={(e) => setAnchor(anchor ? null : e.currentTarget)}
       >
         <WallpaperIcon />
@@ -61,16 +62,16 @@ export function BackgroundPicker() {
       {anchor && (
         <Popover anchor={anchor} placement="right-of" onClose={() => setAnchor(null)}>
           <button onClick={() => void onUrl()}>
-            <LinkIcon /> Из URL
+            <LinkIcon /> {t('wallpaperFromUrl')}
           </button>
           <button onClick={onUpload}>
-            <UploadIcon /> С компьютера
+            <UploadIcon /> {t('wallpaperFromComputer')}
           </button>
           {bgImage && (
             <>
               <div className="sep" />
               <button className="danger" onClick={() => setBgImage(null)}>
-                <TrashIcon /> Убрать обои
+                <TrashIcon /> {t('wallpaperRemove')}
               </button>
             </>
           )}

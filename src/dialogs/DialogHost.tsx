@@ -9,6 +9,7 @@ import {
   type ReactNode
 } from 'react';
 import { createPortal } from 'react-dom';
+import { t } from '@/lib/i18n';
 
 interface PromptOpts {
   title: string;
@@ -195,10 +196,10 @@ function PromptDialog({
       </label>
       <div className="modal-actions">
         <button className="btn-ghost" onClick={() => onDone(null)}>
-          Cancel
+          {t('cancel')}
         </button>
         <button className="btn-primary" onClick={submit}>
-          {opts.primaryLabel || 'Save'}
+          {opts.primaryLabel || t('save')}
         </button>
       </div>
       <Backdrop onClose={() => onDone(null)} />
@@ -230,14 +231,14 @@ function ConfirmDialog({
       {opts.message && <p className="d-msg">{opts.message}</p>}
       <div className="modal-actions">
         <button className="btn-ghost" onClick={() => onDone(false)}>
-          Cancel
+          {t('cancel')}
         </button>
         <button
           ref={okRef}
           className={opts.danger ? 'btn-danger-solid' : 'btn-primary'}
           onClick={() => onDone(true)}
         >
-          {opts.confirmLabel || 'OK'}
+          {opts.confirmLabel || t('ok')}
         </button>
       </div>
       <Backdrop onClose={() => onDone(false)} />
@@ -262,7 +263,7 @@ function AlertDialog({ opts, onDone }: { opts: AlertOpts; onDone: () => void }) 
       {opts.message && <p className="d-msg">{opts.message}</p>}
       <div className="modal-actions">
         <button ref={okRef} className="btn-primary" onClick={onDone}>
-          OK
+          {t('ok')}
         </button>
       </div>
       <Backdrop onClose={onDone} />
@@ -298,13 +299,13 @@ function BookmarkEditDialog({
         if (e.key === 'Escape') onDone(null);
       }}
     >
-      <h2>Edit Link</h2>
+      <h2>{t('editLinkTitle')}</h2>
       <label>
-        <span>URL</span>
+        <span>{t('fieldUrl')}</span>
         <input type="url" readOnly value={opts.url} />
       </label>
       <label>
-        <span>Title</span>
+        <span>{t('fieldTitle')}</span>
         <input
           ref={titleRef}
           type="text"
@@ -319,7 +320,7 @@ function BookmarkEditDialog({
         />
       </label>
       <label>
-        <span>Description</span>
+        <span>{t('fieldDescription')}</span>
         <textarea
           maxLength={2000}
           rows={3}
@@ -329,10 +330,10 @@ function BookmarkEditDialog({
       </label>
       <div className="modal-actions">
         <button className="btn-ghost" onClick={() => onDone(null)}>
-          Cancel
+          {t('cancel')}
         </button>
         <button className="btn-primary" onClick={submit}>
-          Save
+          {t('save')}
         </button>
       </div>
       <Backdrop onClose={() => onDone(null)} />

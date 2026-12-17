@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { eventToCombo, isValidCombo } from '@/lib/hotkeys';
 import { CloseIcon } from './icons';
+import { t } from '@/lib/i18n';
 
 interface Props {
   value: string | null;
@@ -38,12 +39,12 @@ export function HotkeyBinder({ value, onChange, takenBy }: Props) {
       if (!combo) return;
       setDraft(combo);
       if (!isValidCombo(combo)) {
-        setWarn('Нужно сочетание с модификатором (Ctrl/Alt/Shift/Meta) либо F-клавиша');
+        setWarn(t('hkNeedModifier'));
         return;
       }
       const collision = takenBy?.(combo);
       if (collision) {
-        setWarn(`Занято: "${collision}". Сохраню, прежний хоткей сбросится.`);
+        setWarn(t('hkTaken', collision));
       } else {
         setWarn(null);
       }
@@ -62,8 +63,8 @@ export function HotkeyBinder({ value, onChange, takenBy }: Props) {
   };
 
   const label = recording
-    ? draft ?? 'Нажми сочетание клавиш…'
-    : value ?? '— не задано —';
+    ? draft ?? t('hkPress')
+    : value ?? t('hkNotSet');
 
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
@@ -75,12 +76,12 @@ export function HotkeyBinder({ value, onChange, takenBy }: Props) {
           setDraft(null);
           setWarn(null);
         }}
-        title={recording ? 'Esc — отменить, Backspace — очистить' : 'Кликни и нажми комбинацию'}
+        title={recording ? t('hkRecordingTip') : t('hkClickTip')}
       >
         {label}
       </button>
       {value && !recording && (
-        <button className="hotkey-clear" onClick={onClear} title="Очистить">
+        <button className="hotkey-clear" onClick={onClear} title={t('hkClear')}>
           <CloseIcon width={12} height={12} />
         </button>
       )}

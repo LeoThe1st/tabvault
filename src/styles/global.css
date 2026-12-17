@@ -6,6 +6,8 @@
   --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
 }
 
+/* :root — для первой отрисовки: тему туда ставит theme-init.js ещё в <head>. */
+:root[data-theme='dark'],
 body[data-theme='dark'] {
   --bg: #0b0c10;
   --board-bg: rgba(22, 24, 30, 0.72);
@@ -22,6 +24,7 @@ body[data-theme='dark'] {
   --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
 }
 
+:root[data-theme='light'],
 body[data-theme='light'] {
   --bg: #f3f4f7;
   --board-bg: rgba(255, 255, 255, 0.85);

@@ -1,10 +1,13 @@
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { uid } from '@/lib/uid';
 import { chromeStorage, subscribeExternalChanges } from './storage';
+import { applyPending, readPending, removePending, subscribePending } from './pending';
 import { defaultState } from './defaults';
 import { compactColumn, migrateState } from './migrate';
-import type { Bookmark, Board, HotkeyAction, State, Theme, TrashEntry, Workspace } from './types';
+import { setLanguage, type LanguagePref } from '@/lib/i18n';
+import type { Bookmark, Board, HotkeyAction, State, ThemePref, TrashEntry, Workspace } from './types';
 import { DEFAULT_HOTKEYS, INBOX_NAME, MAX_COLS, STORAGE_KEY } from './types';
 
 interface Actions {
@@ -30,7 +33,8 @@ interface Actions {
     target: { bookmarkId: string; before: boolean } | null
   ) => void;
 
-  setTheme: (t: Theme) => void;
+  setTheme: (t: ThemePref) => void;
+  setLanguage: (l: LanguagePref) => void;
   toggleTheme: () => void;
   setPrivacy: (p: boolean) => void;
   setOpenInIncognito: (v: boolean) => void;
@@ -64,6 +68,24 @@ function findBoardIn(s: State, boardId: string): { ws: Workspace; board: Board }
     for (const b of w.boards) if (b.id === boardId) return { ws: w, board: b };
   }
   return null;
+}
+
+let hydrated = false;
+const hydratedListeners = new Set<() => void>();
+function markHydrated(): void {
+  hydrated = true;
+  hydratedListeners.forEach((l) => l());
+}
+
+/** true, когда состояние загружено из storage (успешно или с ошибкой). */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      hydratedListeners.add(cb);
+      return () => hydratedListeners.delete(cb);
+    },
+    () => hydrated
+  );
 }
 
 export const useStore = create<Store>()(
@@ -239,6 +261,7 @@ export const useStore = create<Store>()(
       },
 
       setTheme: (t) => set({ theme: t }),
+      setLanguage: (l) => set({ language: l }),
       toggleTheme: () => set({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
       setPrivacy: (p) => set({ privacy: p }),
       setOpenInIncognito: (v) => set({ openInIncognito: v }),
@@ -378,6 +401,7 @@ export const useStore = create<Store>()(
       version: 1,
       partialize: (s): State => ({
         theme: s.theme,
+        language: s.language,
         privacy: s.privacy,
         openInIncognito: s.openInIncognito,
         animations: s.animations,
@@ -394,35 +418,62 @@ export const useStore = create<Store>()(
         if (!persisted) return defaultState();
         return migrateState(persisted as State);
       },
-      onRehydrateStorage: () => (s) => {
+      onRehydrateStorage: () => (s, error) => {
         if (s) migrateState(s);
+        if (error) console.error('TabVault: failed to load state', error);
+        // И при ошибке тоже: показываем интерфейс с состоянием по умолчанию.
+        markHydrated();
       }
     }
   )
 );
 
-/** Inbox helper — нужен и UI, и background-worker (но bg использует browser.storage напрямую). */
-export function ensureInbox(ws: Workspace): Board {
-  let inbox = ws.boards.find((b) => b.name === INBOX_NAME);
-  if (inbox) return inbox;
-  const occ = new Set(ws.boards.map((b) => `${b.col}-${b.row}`));
-  for (let r = 0; r < 100; r++) {
-    for (let c = 0; c < ws.cols; c++) {
-      if (!occ.has(`${c}-${r}`)) {
-        inbox = { id: uid(), name: INBOX_NAME, col: c, row: r, bookmarks: [] };
-        ws.boards.push(inbox);
-        return inbox;
-      }
-    }
-  }
-  inbox = { id: uid(), name: INBOX_NAME, col: 0, row: 0, bookmarks: [] };
-  ws.boards.push(inbox);
-  return inbox;
+// Язык для t() обновляем подпиской, созданной раньше React-подписок:
+// к моменту перерисовки компонентов t() уже отдаёт строки на новом языке.
+setLanguage(useStore.getState().language);
+useStore.subscribe((s, prev) => {
+  if (s.language !== prev.language) setLanguage(s.language);
+});
+
+export { ensureInbox } from './inbox';
+
+/** Переносит вкладки, сохранённые хоткеем, из очереди в Inbox. */
+async function drainPending(): Promise<void> {
+  const items = await readPending();
+  // Пока идёт (пере)гидрация, её результат затрёт наши изменения — ждём,
+  // onFinishHydration запустит разбор заново.
+  if (!items.length || !useStore.persist.hasHydrated()) return;
+  const s = useStore.getState();
+  const next = {
+    workspaces: clone(s.workspaces),
+    activeWsId: s.activeWsId,
+    trash: s.trash
+  };
+  // set() синхронно запускает запись состояния через persist, поэтому она
+  // уходит в storage раньше удаления ключей очереди.
+  if (applyPending(next, items)) useStore.setState({ workspaces: next.workspaces });
+  await removePending(items.map((i) => i.id));
 }
 
-/** Подписка на изменения storage из background-worker'а. */
+let draining: Promise<void> = Promise.resolve();
+function scheduleDrain(): void {
+  draining = draining.then(drainPending).catch((e) => console.error('TabVault: drain failed', e));
+}
+
+/** Синхронизация с другими вкладками и с очередью сохранений background-воркера. */
 export function attachExternalSync(): () => void {
-  return subscribeExternalChanges((next) => {
+  const unsubState = subscribeExternalChanges((next) => {
     useStore.getState().replaceState(migrateState(next));
   });
+  // Очередь разбираем только после гидрации, иначе гидрация затрёт результат.
+  const unsubHydration = useStore.persist.onFinishHydration(scheduleDrain);
+  if (useStore.persist.hasHydrated()) scheduleDrain();
+  const unsubPending = subscribePending(() => {
+    if (useStore.persist.hasHydrated()) scheduleDrain();
+  });
+  return () => {
+    unsubState();
+    unsubHydration();
+    unsubPending();
+  };
 }

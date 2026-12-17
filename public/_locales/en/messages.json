@@ -1,0 +1,597 @@
+{
+  "extName": {
+    "message": "TabVault"
+  },
+  "extDescription": {
+    "message": "Visual bookmark manager on your new tab page: boards, drag-and-drop, quick save, privacy mode."
+  },
+  "cmdSaveTab": {
+    "message": "Save current tab to TabVault"
+  },
+  "actionTitle": {
+    "message": "Open TabVault"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "rename": {
+    "message": "Rename"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "menu": {
+    "message": "Menu"
+  },
+  "collapse": {
+    "message": "Collapse"
+  },
+  "search": {
+    "message": "Search"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "trash": {
+    "message": "Trash"
+  },
+  "defaultPageName": {
+    "message": "Home"
+  },
+  "newPageTitle": {
+    "message": "New Page"
+  },
+  "pageNameLabel": {
+    "message": "Page Name"
+  },
+  "renamePageTitle": {
+    "message": "Rename Page"
+  },
+  "sharePage": {
+    "message": "Share Page"
+  },
+  "pageJsonCopied": {
+    "message": "Page JSON copied to the clipboard."
+  },
+  "deletePageTitle": {
+    "message": "Delete Page"
+  },
+  "deletePageConfirm": {
+    "message": "Delete page \"$NAME$\" with all its boards?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageMenu": {
+    "message": "Page menu"
+  },
+  "defaultBoardFrequent": {
+    "message": "Frequently used"
+  },
+  "defaultBoardStudy": {
+    "message": "For studying"
+  },
+  "defaultBoardVideos": {
+    "message": "Videos and films"
+  },
+  "defaultBoardWork": {
+    "message": "Work"
+  },
+  "newBoardTitle": {
+    "message": "New Board"
+  },
+  "boardNameLabel": {
+    "message": "Board Name"
+  },
+  "addBoard": {
+    "message": "Add board"
+  },
+  "editBoard": {
+    "message": "Edit Board"
+  },
+  "shareBoard": {
+    "message": "Share Board"
+  },
+  "boardJsonCopied": {
+    "message": "Board JSON copied to the clipboard."
+  },
+  "deleteBoard": {
+    "message": "Delete Board"
+  },
+  "deleteBoardConfirm": {
+    "message": "Delete board \"$NAME$\" with all its links?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAllLinks": {
+    "message": "Open All Links"
+  },
+  "fetchAllTitles": {
+    "message": "Fetch All Titles"
+  },
+  "addLink": {
+    "message": "Add Link"
+  },
+  "fetchingTitle": {
+    "message": "Fetching title…"
+  },
+  "descriptionPlaceholder": {
+    "message": "Optional description (shown below the title)"
+  },
+  "editLinkTitle": {
+    "message": "Edit Link"
+  },
+  "fieldUrl": {
+    "message": "URL"
+  },
+  "fieldTitle": {
+    "message": "Title"
+  },
+  "fieldDescription": {
+    "message": "Description"
+  },
+  "deleteLinkTitle": {
+    "message": "Delete Link"
+  },
+  "deleteLinkConfirm": {
+    "message": "Delete link \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "incognitoUnavailableTitle": {
+    "message": "Incognito unavailable"
+  },
+  "incognitoUnavailableMsg": {
+    "message": "To open links in incognito, allow TabVault to run there.\nChrome: chrome://extensions → TabVault → Details → \"Allow in Incognito\".\nFirefox: about:addons → TabVault → \"Run in Private Windows\"."
+  },
+  "import": {
+    "message": "Import"
+  },
+  "importOnlyInExtension": {
+    "message": "Only available in the installed extension."
+  },
+  "importNoBookmarks": {
+    "message": "No bookmarks found."
+  },
+  "importedBoards": {
+    "message": "Boards imported: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFolderFallback": {
+    "message": "Imported"
+  },
+  "importBrowserBookmarks": {
+    "message": "Import Browser Bookmarks"
+  },
+  "importLinksFromText": {
+    "message": "Import Links from Text/File"
+  },
+  "importTextHint": {
+    "message": "HTML bookmark exports (Chrome / Firefox / Safari) are supported, and titles are taken straight from the file. You can also paste any text with URLs, and they are extracted automatically."
+  },
+  "importTextLabel": {
+    "message": "Text or HTML export"
+  },
+  "importTextPlaceholder": {
+    "message": "https://example.com\nSome text https://github.com\n…or paste the contents of bookmarks.html"
+  },
+  "importFetchTitle": {
+    "message": "Fetch titles for links without one"
+  },
+  "importFetchDesc": {
+    "message": "If a link has no title (plain text or an empty anchor), try to get the page's title over the network. Can be slow for many links."
+  },
+  "importFetchToggle": {
+    "message": "Fetch titles"
+  },
+  "importProgressLabel": {
+    "message": "Fetching titles:"
+  },
+  "importFound": {
+    "message": "Found:"
+  },
+  "importWithTitle": {
+    "message": "with title:"
+  },
+  "importWithoutTitle": {
+    "message": "without title:"
+  },
+  "importLoadFile": {
+    "message": "Load file"
+  },
+  "importAction": {
+    "message": "Import"
+  },
+  "importedBoardName": {
+    "message": "Imported $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "incognitoOn": {
+    "message": "Incognito: links open in incognito"
+  },
+  "incognitoOff": {
+    "message": "Incognito: links open normally"
+  },
+  "selectionEnter": {
+    "message": "Selection mode"
+  },
+  "selectionExit": {
+    "message": "Exit selection mode"
+  },
+  "trashWithCount": {
+    "message": "Trash ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "privacyOn": {
+    "message": "Privacy blur: on"
+  },
+  "privacyOff": {
+    "message": "Privacy blur: off"
+  },
+  "trashRetention": {
+    "message": "Items are deleted forever after 30 days"
+  },
+  "trashEmpty": {
+    "message": "Trash is empty"
+  },
+  "trashLinkFrom": {
+    "message": "link from \"$BOARD$\"",
+    "placeholders": {
+      "board": {
+        "content": "$1"
+      }
+    }
+  },
+  "trashBoardInfo": {
+    "message": "board, links: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "deleteForever": {
+    "message": "Delete forever"
+  },
+  "deleteBoardForeverConfirm": {
+    "message": "Delete board \"$NAME$\" forever?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteLinkForeverConfirm": {
+    "message": "Delete link \"$NAME$\" forever?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyTrash": {
+    "message": "Empty Trash"
+  },
+  "emptyTrashConfirm": {
+    "message": "Delete all items in the trash forever ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyAction": {
+    "message": "Empty"
+  },
+  "deleteSelectedTitle": {
+    "message": "Delete selected"
+  },
+  "deleteSelectedConfirm": {
+    "message": "Move the selected links to the trash ($COUNT$)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectionHint": {
+    "message": "Click a link to select it · Drag to move"
+  },
+  "selectedSuffix": {
+    "message": "selected"
+  },
+  "searchPlaceholder": {
+    "message": "Search bookmarks…"
+  },
+  "wallpaper": {
+    "message": "Wallpaper"
+  },
+  "wallpaperFromUrlTitle": {
+    "message": "Wallpaper from URL"
+  },
+  "imageUrlLabel": {
+    "message": "Image URL"
+  },
+  "wallpaperTooLarge": {
+    "message": "The file is too large (max 25 MB)."
+  },
+  "wallpaperFromUrl": {
+    "message": "From URL"
+  },
+  "wallpaperFromComputer": {
+    "message": "From computer"
+  },
+  "wallpaperRemove": {
+    "message": "Remove wallpaper"
+  },
+  "hotkeysTitle": {
+    "message": "Hotkeys"
+  },
+  "hotkeysIntro": {
+    "message": "Set your own shortcuts. Click the button next to an action and press a key combination."
+  },
+  "hotkeysEscHint": {
+    "message": "cancel recording"
+  },
+  "hotkeysBackspaceHint": {
+    "message": "clear"
+  },
+  "hotkeysNote": {
+    "message": "Hotkeys don't fire while a text field is focused. The browser may intercept some combinations; if one doesn't work, pick another."
+  },
+  "resetHotkeysTitle": {
+    "message": "Reset hotkeys"
+  },
+  "resetHotkeysMsg": {
+    "message": "All bindings will return to their defaults."
+  },
+  "resetToDefaults": {
+    "message": "Reset to defaults"
+  },
+  "hkSearchTitle": {
+    "message": "Search"
+  },
+  "hkSearchDesc": {
+    "message": "Open or close the search panel"
+  },
+  "hkSettingsTitle": {
+    "message": "Settings"
+  },
+  "hkSettingsDesc": {
+    "message": "Open this window"
+  },
+  "hkTrashTitle": {
+    "message": "Trash"
+  },
+  "hkTrashDesc": {
+    "message": "Open deleted items"
+  },
+  "hkPrivacyTitle": {
+    "message": "Privacy blur"
+  },
+  "hkPrivacyDesc": {
+    "message": "Turn board blur on or off"
+  },
+  "hkIncognitoTitle": {
+    "message": "Open in incognito"
+  },
+  "hkIncognitoDesc": {
+    "message": "Toggle opening links in incognito"
+  },
+  "hkSelectionTitle": {
+    "message": "Selection mode"
+  },
+  "hkSelectionDesc": {
+    "message": "Enter or exit multi-select"
+  },
+  "hkNewBoardTitle": {
+    "message": "New board"
+  },
+  "hkNewBoardDesc": {
+    "message": "Create a board on the current page"
+  },
+  "hkNextWsTitle": {
+    "message": "Next page"
+  },
+  "hkNextWsDesc": {
+    "message": "Switch to the next page"
+  },
+  "hkPrevWsTitle": {
+    "message": "Previous page"
+  },
+  "hkPrevWsDesc": {
+    "message": "Switch to the previous page"
+  },
+  "hkNeedModifier": {
+    "message": "Use a combination with a modifier (Ctrl/Alt/Shift/Meta) or an F key"
+  },
+  "hkTaken": {
+    "message": "Was used by \"$ACTION$\". Saved here; the old binding was cleared.",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "hkPress": {
+    "message": "Press a key combination…"
+  },
+  "hkNotSet": {
+    "message": "— not set —"
+  },
+  "hkRecordingTip": {
+    "message": "Esc to cancel, Backspace to clear"
+  },
+  "hkClickTip": {
+    "message": "Click and press a combination"
+  },
+  "hkClear": {
+    "message": "Clear"
+  },
+  "tabGeneral": {
+    "message": "General"
+  },
+  "tabSupport": {
+    "message": "Support"
+  },
+  "sectionAppearance": {
+    "message": "Appearance"
+  },
+  "themeTitle": {
+    "message": "Theme"
+  },
+  "themeDesc": {
+    "message": "Light, dark, or the same as your system"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "languageTitle": {
+    "message": "Language"
+  },
+  "languageDesc": {
+    "message": "\"Auto\" follows your browser's language. The extension's name in browser menus always does."
+  },
+  "languageAuto": {
+    "message": "Auto"
+  },
+  "animationsTitle": {
+    "message": "Animations"
+  },
+  "animationsDesc": {
+    "message": "Smooth transitions for menus, boards and dialogs"
+  },
+  "compactTitle": {
+    "message": "Compact mode"
+  },
+  "compactDesc": {
+    "message": "Less padding inside boards and bookmark cards"
+  },
+  "faviconsTitle": {
+    "message": "Show favicons"
+  },
+  "faviconsDesc": {
+    "message": "Site icons next to bookmark titles"
+  },
+  "descriptionsTitle": {
+    "message": "Show descriptions"
+  },
+  "descriptionsDesc": {
+    "message": "Description text below the bookmark title (if set)"
+  },
+  "sectionPermissions": {
+    "message": "Permissions"
+  },
+  "siteAccessTitle": {
+    "message": "Fetch page titles"
+  },
+  "siteAccessDesc": {
+    "message": "Site access is only used to fetch a page's title and description when you add or import bookmarks. Without it, the URL is used as the title."
+  },
+  "siteAccessToggle": {
+    "message": "Site access"
+  },
+  "sectionDanger": {
+    "message": "Danger zone"
+  },
+  "resetAllTitle": {
+    "message": "Reset everything"
+  },
+  "resetAllDesc": {
+    "message": "Deletes all pages, boards, links and settings. This cannot be undone."
+  },
+  "resetAllConfirm": {
+    "message": "Reset everything? All boards and links will be deleted permanently."
+  },
+  "contactTitle": {
+    "message": "Contact"
+  },
+  "contactDesc": {
+    "message": "Questions and feedback go through GitHub Issues:"
+  },
+  "goToGithub": {
+    "message": "Go to GitHub"
+  },
+  "versionLabel": {
+    "message": "Version $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "bugTitle": {
+    "message": "Found a bug?"
+  },
+  "bugDesc": {
+    "message": "Help us fix it faster: describe the problem in detail."
+  },
+  "bugIncludeTitle": {
+    "message": "What to include:"
+  },
+  "bugInclude1": {
+    "message": "What you expected to happen."
+  },
+  "bugInclude2": {
+    "message": "What actually happened."
+  },
+  "bugInclude3": {
+    "message": "Steps to reproduce."
+  },
+  "bugInclude4": {
+    "message": "Browser and OS version."
+  },
+  "bugOpenForm": {
+    "message": "Open Bug Report Form"
+  },
+  "bugFormNote": {
+    "message": "Opens an issue template with the fields already filled in."
+  }
+}

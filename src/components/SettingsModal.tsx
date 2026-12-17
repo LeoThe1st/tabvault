@@ -5,9 +5,19 @@ import { useDialogs } from '@/dialogs/DialogHost';
 import { Toggle } from './Toggle';
 import { HotkeysTab } from './HotkeysTab';
 import { CloseIcon, GearIcon, TrashIcon } from './icons';
+import { ensureHostAccess, hasHostAccess, revokeHostAccess } from '@/lib/hostAccess';
+import { LANGUAGES, t, type LanguagePref, type MessageKey } from '@/lib/i18n';
+import type { ThemePref } from '@/store/types';
+import pkg from '../../package.json';
+
+const THEME_OPTIONS: Array<[ThemePref, MessageKey]> = [
+  ['system', 'themeSystem'],
+  ['light', 'themeLight'],
+  ['dark', 'themeDark']
+];
 
 const REPO = 'LeoThe1st/tabvault';
-const VERSION = '2.0.0';
+const VERSION = pkg.version;
 
 interface Props {
   onClose: () => void;
@@ -33,31 +43,31 @@ export function SettingsModal({ onClose }: Props) {
     <div className={'modal' + (open ? ' open' : '')} onClick={onClose}>
       <div className="settings-modal" onClick={(e) => e.stopPropagation()}>
         <aside className="settings-sidebar">
-          <h2>Settings</h2>
+          <h2>{t('settings')}</h2>
           <nav className="settings-nav">
             <button
               className={'settings-nav-btn' + (tab === 'general' ? ' active' : '')}
               onClick={() => setTab('general')}
             >
-              <GearIcon /> General
+              <GearIcon /> {t('tabGeneral')}
             </button>
             <button
               className={'settings-nav-btn' + (tab === 'hotkeys' ? ' active' : '')}
               onClick={() => setTab('hotkeys')}
             >
-              <KeyboardIcon /> Hotkeys
+              <KeyboardIcon /> {t('hotkeysTitle')}
             </button>
             <button
               className={'settings-nav-btn' + (tab === 'support' ? ' active' : '')}
               onClick={() => setTab('support')}
             >
-              <BugIcon /> Support
+              <BugIcon /> {t('tabSupport')}
             </button>
           </nav>
         </aside>
 
         <div className="settings-content">
-          <button className="settings-close" title="Close" onClick={onClose}>
+          <button className="settings-close" title={t('close')} onClick={onClose}>
             <CloseIcon />
           </button>
           {tab === 'general' && <GeneralTab />}
@@ -76,6 +86,8 @@ function GeneralTab() {
   const dialogs = useDialogs();
   const theme = useStore((s) => s.theme);
   const setTheme = useStore((s) => s.setTheme);
+  const language = useStore((s) => s.language);
+  const setLanguage = useStore((s) => s.setLanguage);
   const animations = useStore((s) => s.animations);
   const setAnimations = useStore((s) => s.setAnimations);
   const compact = useStore((s) => s.compact);
@@ -85,12 +97,23 @@ function GeneralTab() {
   const showDescriptions = useStore((s) => s.showDescriptions);
   const setShowDescriptions = useStore((s) => s.setShowDescriptions);
   const reset = useStore((s) => s.reset);
+  const [siteAccess, setSiteAccess] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    void hasHostAccess().then(setSiteAccess);
+  }, []);
+
+  const onSiteAccess = (v: boolean) => {
+    // permissions.request — первым вызовом, пока жив user gesture
+    const op = v ? ensureHostAccess(true) : revokeHostAccess().then(() => false);
+    void op.then(setSiteAccess, () => void hasHostAccess().then(setSiteAccess));
+  };
 
   const onReset = async () => {
     const ok = await dialogs.confirm({
-      title: 'Reset',
-      message: 'Сбросить всё? Все доски и закладки будут удалены без возможности восстановления.',
-      confirmLabel: 'Reset',
+      title: t('reset'),
+      message: t('resetAllConfirm'),
+      confirmLabel: t('reset'),
       danger: true
     });
     if (ok) reset();
@@ -98,64 +121,93 @@ function GeneralTab() {
 
   return (
     <>
-      <h1 className="settings-h1">General</h1>
+      <h1 className="settings-h1">{t('tabGeneral')}</h1>
 
-      <Section title="Внешний вид">
+      <Section title={t('sectionAppearance')}>
         <SettingRow
-          title="Тема"
-          desc="Светлое или тёмное оформление интерфейса"
+          title={t('themeTitle')}
+          desc={t('themeDesc')}
           control={
             <div className="seg">
-              <button
-                className={'seg-btn' + (theme === 'dark' ? ' active' : '')}
-                onClick={() => setTheme('dark')}
-              >
-                Тёмная
-              </button>
-              <button
-                className={'seg-btn' + (theme === 'light' ? ' active' : '')}
-                onClick={() => setTheme('light')}
-              >
-                Светлая
-              </button>
+              {THEME_OPTIONS.map(([value, label]) => (
+                <button
+                  key={value}
+                  className={'seg-btn' + (theme === value ? ' active' : '')}
+                  onClick={() => setTheme(value)}
+                >
+                  {t(label)}
+                </button>
+              ))}
             </div>
           }
         />
         <SettingRow
-          title="Анимации"
-          desc="Плавные переходы при появлении меню, досок, диалогов"
-          control={<Toggle checked={animations} onChange={setAnimations} label="Анимации" />}
+          title={t('languageTitle')}
+          desc={t('languageDesc')}
+          control={
+            <div className="seg">
+              {(['auto', ...LANGUAGES.map((l) => l.code)] as LanguagePref[]).map((code) => (
+                <button
+                  key={code}
+                  lang={code === 'auto' ? undefined : code}
+                  className={'seg-btn' + (language === code ? ' active' : '')}
+                  onClick={() => setLanguage(code)}
+                >
+                  {code === 'auto' ? t('languageAuto') : LANGUAGES.find((l) => l.code === code)!.name}
+                </button>
+              ))}
+            </div>
+          }
         />
         <SettingRow
-          title="Компактный режим"
-          desc="Уменьшает отступы внутри досок и карточек закладок"
-          control={<Toggle checked={compact} onChange={setCompact} label="Компактный режим" />}
+          title={t('animationsTitle')}
+          desc={t('animationsDesc')}
+          control={<Toggle checked={animations} onChange={setAnimations} label={t('animationsTitle')} />}
         />
         <SettingRow
-          title="Показывать favicons"
-          desc="Иконки сайтов рядом с названиями закладок"
-          control={<Toggle checked={showFavicons} onChange={setShowFavicons} label="Favicons" />}
+          title={t('compactTitle')}
+          desc={t('compactDesc')}
+          control={<Toggle checked={compact} onChange={setCompact} label={t('compactTitle')} />}
         />
         <SettingRow
-          title="Показывать описания"
-          desc="Текст описания под названием закладки (если задан)"
+          title={t('faviconsTitle')}
+          desc={t('faviconsDesc')}
+          control={<Toggle checked={showFavicons} onChange={setShowFavicons} label={t('faviconsTitle')} />}
+        />
+        <SettingRow
+          title={t('descriptionsTitle')}
+          desc={t('descriptionsDesc')}
           control={
             <Toggle
               checked={showDescriptions}
               onChange={setShowDescriptions}
-              label="Описания"
+              label={t('descriptionsTitle')}
             />
           }
         />
       </Section>
 
-      <Section title="Опасная зона">
+      <Section title={t('sectionPermissions')}>
         <SettingRow
-          title="Сбросить всё"
-          desc="Удалит все workspaces, доски, закладки, настройки. Откат невозможен."
+          title={t('siteAccessTitle')}
+          desc={t('siteAccessDesc')}
+          control={
+            <Toggle
+              checked={!!siteAccess}
+              onChange={onSiteAccess}
+              label={t('siteAccessToggle')}
+            />
+          }
+        />
+      </Section>
+
+      <Section title={t('sectionDanger')}>
+        <SettingRow
+          title={t('resetAllTitle')}
+          desc={t('resetAllDesc')}
           control={
             <button className="btn-danger-solid" onClick={() => void onReset()}>
-              <TrashIcon /> Reset
+              <TrashIcon /> {t('reset')}
             </button>
           }
         />
@@ -193,20 +245,20 @@ function SupportTab() {
 
   return (
     <>
-      <h1 className="settings-h1">Support</h1>
+      <h1 className="settings-h1">{t('tabSupport')}</h1>
 
       <div className="support-card">
-        <div className="support-card-title">Contact</div>
+        <div className="support-card-title">{t('contactTitle')}</div>
         <p className="support-card-desc">
-          Вопросы и обратная связь — через GitHub Issues:{' '}
+          {t('contactDesc')}{' '}
           <a href={issuesUrl} target="_blank" rel="noreferrer">
             {REPO}/issues
           </a>
         </p>
         <a className="support-btn" href={issuesUrl} target="_blank" rel="noreferrer">
-          Перейти на GitHub
+          {t('goToGithub')}
         </a>
-        <div className="support-version">Version {VERSION}</div>
+        <div className="support-version">{t('versionLabel', VERSION)}</div>
       </div>
 
       <div className="support-card">
@@ -215,25 +267,25 @@ function SupportTab() {
             <BugIcon />
           </div>
           <div>
-            <div className="support-card-title">Нашли баг?</div>
+            <div className="support-card-title">{t('bugTitle')}</div>
             <p className="support-card-desc">
-              Помогите быстрее починить — опишите проблему подробно.
+              {t('bugDesc')}
             </p>
           </div>
         </div>
 
-        <div className="support-list-title">Что включить:</div>
+        <div className="support-list-title">{t('bugIncludeTitle')}</div>
         <ul className="support-list">
-          <li>Что должно было произойти.</li>
-          <li>Что произошло на самом деле.</li>
-          <li>Шаги для воспроизведения.</li>
-          <li>Браузер и версия ОС.</li>
+          <li>{t('bugInclude1')}</li>
+          <li>{t('bugInclude2')}</li>
+          <li>{t('bugInclude3')}</li>
+          <li>{t('bugInclude4')}</li>
         </ul>
 
         <a className="support-btn" href={bugUrl} target="_blank" rel="noreferrer">
-          Open Bug Report Form
+          {t('bugOpenForm')}
         </a>
-        <div className="support-version">Откроет шаблон issue с уже заполненными полями.</div>
+        <div className="support-version">{t('bugFormNote')}</div>
       </div>
     </>
   );

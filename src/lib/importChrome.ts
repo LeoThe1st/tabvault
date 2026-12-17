@@ -1,6 +1,7 @@
 import { uid } from './uid';
 import { browser, isExtension } from './browser';
 import type { Bookmark } from '@/store/types';
+import { t } from './i18n';
 
 export interface ImportFolder {
   name: string;
@@ -30,7 +31,7 @@ export async function importChromeBookmarks(): Promise<ImportFolder[]> {
         url: c.url!,
         favIconUrl: ''
       }));
-    if (bms.length) folders.push({ name: node.title || 'Импорт', bookmarks: bms });
+    if (bms.length) folders.push({ name: node.title || t('importFolderFallback'), bookmarks: bms });
     node.children.forEach(walk);
   };
   tree.forEach(walk as (n: unknown) => void);
