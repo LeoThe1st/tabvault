@@ -7,7 +7,8 @@ export default defineManifest({
   version: pkg.version,
   description: pkg.description,
   permissions: ['storage', 'bookmarks', 'tabs', 'unlimitedStorage'],
-  host_permissions: ['<all_urls>'],
+  // Только для загрузки заголовков страниц; запрашивается при первом использовании.
+  optional_host_permissions: ['<all_urls>'],
   chrome_url_overrides: {
     newtab: 'src/newtab/index.html'
   },

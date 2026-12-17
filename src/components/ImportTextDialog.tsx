@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { uid } from '@/lib/uid';
 import { parseBookmarks } from '@/lib/parseBookmarks';
 import { fetchTitleAndDesc } from '@/lib/fetchMeta';
+import { ensureHostAccess } from '@/lib/hostAccess';
 import { parallelMap } from '@/lib/parallelMap';
 import { useStore } from '@/store/store';
 import { Toggle } from './Toggle';
@@ -49,8 +50,9 @@ export function ImportTextDialog({ onClose }: Props) {
   const onImport = async () => {
     if (!parsed.length) return;
     const items = [...parsed];
+    const wantFetch = fetchMissing && needFetch > 0;
 
-    if (fetchMissing && needFetch > 0) {
+    if (wantFetch && (await ensureHostAccess(true))) {
       const targets = items
         .map((b, i) => ({ b, i }))
         .filter(({ b }) => !b.title);

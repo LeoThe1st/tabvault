@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { fetchTitleAndDesc } from '@/lib/fetchMeta';
+import { ensureHostAccess } from '@/lib/hostAccess';
 import { normalizeUrl } from '@/lib/normalizeUrl';
 import { uid } from '@/lib/uid';
 import { useStore } from '@/store/store';
@@ -25,8 +26,10 @@ export function BoardForm({ board, onClose }: Props) {
   const startFetch = async () => {
     const url = normalizeUrl(urlValue);
     if (!url) return;
+    // Запрос доступа должен идти первым await'ом — пока жив user gesture.
+    const access = ensureHostAccess();
     setStage({ kind: 'loading', url });
-    const meta = await fetchTitleAndDesc(url);
+    const meta = (await access) ? await fetchTitleAndDesc(url) : { title: '', desc: '' };
     setTitle(meta.title || url);
     setDesc(meta.desc || '');
     setStage({ kind: 'meta', url, title: meta.title || url, desc: meta.desc || '' });

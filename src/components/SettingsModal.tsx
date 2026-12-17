@@ -5,9 +5,11 @@ import { useDialogs } from '@/dialogs/DialogHost';
 import { Toggle } from './Toggle';
 import { HotkeysTab } from './HotkeysTab';
 import { CloseIcon, GearIcon, TrashIcon } from './icons';
+import { ensureHostAccess, hasHostAccess, revokeHostAccess } from '@/lib/hostAccess';
+import pkg from '../../package.json';
 
 const REPO = 'LeoThe1st/tabvault';
-const VERSION = '2.0.0';
+const VERSION = pkg.version;
 
 interface Props {
   onClose: () => void;
@@ -85,6 +87,17 @@ function GeneralTab() {
   const showDescriptions = useStore((s) => s.showDescriptions);
   const setShowDescriptions = useStore((s) => s.setShowDescriptions);
   const reset = useStore((s) => s.reset);
+  const [siteAccess, setSiteAccess] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    void hasHostAccess().then(setSiteAccess);
+  }, []);
+
+  const onSiteAccess = (v: boolean) => {
+    // permissions.request — первым вызовом, пока жив user gesture
+    const op = v ? ensureHostAccess(true) : revokeHostAccess().then(() => false);
+    void op.then(setSiteAccess, () => void hasHostAccess().then(setSiteAccess));
+  };
 
   const onReset = async () => {
     const ok = await dialogs.confirm({
@@ -144,6 +157,20 @@ function GeneralTab() {
               checked={showDescriptions}
               onChange={setShowDescriptions}
               label="Описания"
+            />
+          }
+        />
+      </Section>
+
+      <Section title="Разрешения">
+        <SettingRow
+          title="Загружать заголовки страниц"
+          desc="Доступ к сайтам нужен только для того, чтобы подтянуть название и описание страницы при добавлении или импорте закладок. Без него вместо названия будет адрес."
+          control={
+            <Toggle
+              checked={!!siteAccess}
+              onChange={onSiteAccess}
+              label="Доступ к сайтам"
             />
           }
         />

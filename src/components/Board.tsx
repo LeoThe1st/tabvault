@@ -4,6 +4,7 @@ import type { Board as B } from '@/store/types';
 import { useStore } from '@/store/store';
 import { useDialogs } from '@/dialogs/DialogHost';
 import { fetchTitleAndDesc } from '@/lib/fetchMeta';
+import { ensureHostAccess } from '@/lib/hostAccess';
 import { browser, isExtension } from '@/lib/browser';
 import { BookmarkItem } from './Bookmark';
 import { BoardForm } from './BoardForm';
@@ -80,7 +81,9 @@ export function BoardView({
     .join(' ');
 
   const onMenuFetchAll = async () => {
+    const access = ensureHostAccess(true);
     setMenuAnchor(null);
+    if (!(await access)) return;
     for (const bm of board.bookmarks) {
       const { title, desc } = await fetchTitleAndDesc(bm.url);
       const patch: Partial<typeof bm> = {};
