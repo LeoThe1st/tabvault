@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { uid } from '@/lib/uid';
@@ -67,6 +68,24 @@ function findBoardIn(s: State, boardId: string): { ws: Workspace; board: Board }
     for (const b of w.boards) if (b.id === boardId) return { ws: w, board: b };
   }
   return null;
+}
+
+let hydrated = false;
+const hydratedListeners = new Set<() => void>();
+function markHydrated(): void {
+  hydrated = true;
+  hydratedListeners.forEach((l) => l());
+}
+
+/** true, когда состояние загружено из storage (успешно или с ошибкой). */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      hydratedListeners.add(cb);
+      return () => hydratedListeners.delete(cb);
+    },
+    () => hydrated
+  );
 }
 
 export const useStore = create<Store>()(
@@ -399,8 +418,11 @@ export const useStore = create<Store>()(
         if (!persisted) return defaultState();
         return migrateState(persisted as State);
       },
-      onRehydrateStorage: () => (s) => {
+      onRehydrateStorage: () => (s, error) => {
         if (s) migrateState(s);
+        if (error) console.error('TabVault: failed to load state', error);
+        // И при ошибке тоже: показываем интерфейс с состоянием по умолчанию.
+        markHydrated();
       }
     }
   )

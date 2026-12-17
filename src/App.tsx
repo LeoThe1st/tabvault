@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useStore, attachExternalSync } from '@/store/store';
+import { useStore, attachExternalSync, useHydrated } from '@/store/store';
 import { DialogHost, useDialogs } from '@/dialogs/DialogHost';
 import { SelectionProvider, useSelection } from '@/contexts/SelectionContext';
 import { useHotkeys } from '@/hooks/useHotkeys';
@@ -13,10 +13,14 @@ import { SelectionBar } from '@/components/SelectionBar';
 import { TrashDialog } from '@/components/TrashDialog';
 import { Wallpaper } from '@/components/Wallpaper';
 import { uiLocale } from '@/lib/i18n';
-import { useResolvedTheme } from '@/lib/theme';
+import { cacheThemePref, useResolvedTheme } from '@/lib/theme';
 import { t } from '@/lib/i18n';
 
 export function App() {
+  // До загрузки настроек из storage ничего не рисуем: иначе на мгновение
+  // видны доски и тема по умолчанию. Фон уже нужного цвета благодаря theme-init.js.
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
   return (
     <DialogHost>
       <SelectionProvider>
@@ -37,7 +41,8 @@ function BodySelectingClass() {
 function Root() {
   const dialogs = useDialogs();
   const selection = useSelection();
-  const theme = useResolvedTheme(useStore((s) => s.theme));
+  const themePref = useStore((s) => s.theme);
+  const theme = useResolvedTheme(themePref);
   // Подписка нужна, чтобы при смене языка перерисовалось всё дерево.
   const language = useStore((s) => s.language);
   const privacy = useStore((s) => s.privacy);
@@ -61,7 +66,12 @@ function Root() {
 
   useEffect(() => {
     document.body.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    cacheThemePref(themePref);
+  }, [themePref]);
 
   useEffect(() => {
     document.documentElement.lang = uiLocale();

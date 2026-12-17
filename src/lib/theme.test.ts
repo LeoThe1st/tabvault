@@ -1,7 +1,9 @@
 import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { resolveTheme, useResolvedTheme } from './theme';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { THEME_CACHE_KEY, cacheThemePref, resolveTheme, useResolvedTheme } from './theme';
 import type { ThemePref } from '@/store/types';
 
 describe('resolveTheme', () => {
@@ -44,5 +46,36 @@ describe('useResolvedTheme', () => {
     expect(seen.at(-1)).toBe('dark');
     expect(listeners.size).toBe(0);
     act(() => root.unmount());
+  });
+});
+
+describe('public/theme-init.js', () => {
+  const src = readFileSync(path.resolve(__dirname, '../../public/theme-init.js'), 'utf-8');
+  const run = (cached: string | null, systemDark: boolean) => {
+    localStorage.clear();
+    if (cached !== null) localStorage.setItem(THEME_CACHE_KEY, cached);
+    vi.stubGlobal('matchMedia', () => ({ matches: systemDark }));
+    delete document.documentElement.dataset.theme;
+    new Function(src)();
+    vi.unstubAllGlobals();
+    return document.documentElement.dataset.theme;
+  };
+
+  it('читает тот же ключ, что пишет приложение', () => {
+    expect(src).toContain(`'${THEME_CACHE_KEY}'`);
+    cacheThemePref('light');
+    expect(localStorage.getItem(THEME_CACHE_KEY)).toBe('light');
+  });
+
+  it('явная тема побеждает системную', () => {
+    expect(run('light', true)).toBe('light');
+    expect(run('dark', false)).toBe('dark');
+  });
+
+  it('system и новый пользователь — по системной теме', () => {
+    expect(run('system', false)).toBe('light');
+    expect(run('system', true)).toBe('dark');
+    expect(run(null, false)).toBe('light');
+    expect(run('garbage', true)).toBe('dark');
   });
 });

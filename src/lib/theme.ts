@@ -3,6 +3,18 @@ import type { Theme, ThemePref } from '@/store/types';
 
 const QUERY = '(prefers-color-scheme: dark)';
 
+/** Ключ в localStorage, который читает public/theme-init.js до первой отрисовки. */
+export const THEME_CACHE_KEY = 'tabvault:theme';
+
+/** Дублирует выбор темы в синхронное хранилище для theme-init.js. */
+export function cacheThemePref(pref: ThemePref): void {
+  try {
+    localStorage.setItem(THEME_CACHE_KEY, pref);
+  } catch {
+    // localStorage может быть недоступен — тогда просто будет вспышка, как раньше
+  }
+}
+
 /** Итоговая тема: для 'system' — по настройке ОС/браузера. */
 export function resolveTheme(pref: ThemePref, systemDark: boolean): Theme {
   if (pref === 'system') return systemDark ? 'dark' : 'light';
